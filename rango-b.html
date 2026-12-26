@@ -1,114 +1,1293 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Rango B — focused technical services for software problems, deployments, recovery and production readiness.">
-  <title>Rango B — Sintara Projects</title>
-  <link rel="stylesheet" href="css/styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Technical services with a defined scope, clear prices and verifiable results.">
+<title>Rango B — Sintara Projects</title>
+<style>:root{
+  --bg:#080808;
+  --paper:#f3f0e9;
+  --ink:#111;
+  --muted:#6c665d;
+  --line:rgba(17,17,17,.16);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wordmark{text-decoration:none;letter-spacing:.18em;font-weight:700;font-size:.88rem}
+.topbar,.site-header{height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 34px;z-index:20}
+.topbar{position:fixed;inset:0 0 auto 0;color:#fff;mix-blend-mode:difference}
+.site-header{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
+.topnav{display:flex;gap:28px;font-size:.9rem}
+.topnav a{text-decoration:none;opacity:.72}
+.topnav a:hover,.topnav a.active{opacity:1}
+.portal{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#000}
+.portal-panel{position:relative;min-height:100svh;overflow:hidden;color:#fff;text-decoration:none;display:block;isolation:isolate;background:#030303}
+.portal-image,.portal-shade{position:absolute;inset:0}
+.portal-image{background-position:center;background-size:cover;z-index:0;pointer-events:none}
+.portal-sun .portal-image{background-image:url("../assets/solar-surface.jpg")}
+.portal-shade{display:none}
+.portal-panel::after{content:"";position:absolute;inset:0;z-index:3;border:1px solid rgba(255,255,255,.10);pointer-events:none;transition:border-color .2s ease}
+.portal-panel:hover::after,.portal-panel:focus-visible::after{border-color:rgba(255,255,255,.38)}
+.portal-panel:focus-visible{outline:3px solid #fff;outline-offset:-4px}
+.portal-panel:hover .portal-image{transform:none}
+.portal-copy{position:absolute;z-index:2;left:clamp(24px,4vw,70px);right:24px;bottom:clamp(78px,10vh,120px);max-width:440px;padding:0;pointer-events:none;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+.eyebrow{margin:0 0 16px;letter-spacing:.16em;font-size:.74rem;font-weight:700}
+.eyebrow.dark{color:var(--muted)}
+.portal h1,.hero h1,.rango-hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.035em;line-height:.98;margin:0}
+.portal h1{font-size:clamp(2.3rem,3.6vw,4.35rem)}
+.portal-description{margin:14px 0 18px;color:rgba(255,255,255,.82);max-width:440px;font-size:.9rem;line-height:1.5}
+.portal-cta{display:inline-flex;gap:12px;margin-top:15px;padding-bottom:5px;border-bottom:1px solid rgba(255,255,255,.65);font-weight:600;font-size:.82rem}
+.home-footer{position:fixed;z-index:15;left:34px;right:34px;bottom:22px;display:flex;justify-content:space-between;color:rgba(255,255,255,.68);font-size:.76rem;pointer-events:none}
+.home-footer a{pointer-events:auto}
+.interior{background:var(--paper);color:var(--ink)}
+.shell{width:min(var(--max),calc(100% - 64px));margin-inline:auto}
+.hero{min-height:72vh;position:relative;display:flex;align-items:flex-end;overflow:hidden;color:#fff;isolation:isolate}
+.hero-media,.hero-overlay{position:absolute;inset:0}
+.hero-media{background-position:center;background-size:cover;z-index:-3}
+.hero-sun .hero-media{background-image:url("../assets/sun.svg")}
+.hero-overlay{z-index:-2;background:linear-gradient(to top,rgba(0,0,0,.84),rgba(0,0,0,.1))}
+.hero-content{padding-top:120px;padding-bottom:72px}
+.hero h1{font-size:clamp(3.4rem,7vw,7.8rem);max-width:930px}
+.lede{max-width:720px;font-size:clamp(1.05rem,1.8vw,1.35rem);line-height:1.55;color:rgba(255,255,255,.76);margin:28px 0 0}
+.section{padding-top:96px;padding-bottom:96px}
+.section-heading{max-width:780px;margin-bottom:40px}
+.section-heading h2,.project-feature h3,.contact-band h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.025em}
+.section-heading h2{margin:0;font-size:clamp(2.4rem,5vw,4.8rem);line-height:1.02}
+.body-copy{max-width:760px;line-height:1.75;color:#454139;font-size:1.08rem}
+.project-feature{display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px;padding:38px 0;border-top:1px solid var(--line)}
+.project-feature:last-child{border-bottom:1px solid var(--line)}
+.project-kicker{font-size:.72rem;letter-spacing:.14em;font-weight:700;color:var(--muted);margin:0 0 10px}
+.project-feature h3{margin:0 0 12px;font-size:clamp(2rem,4vw,3.7rem)}
+.project-feature p:not(.project-kicker){max-width:650px;color:#575248;line-height:1.65}
+.text-button,.primary-button,.secondary-button,.light-button{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.text-button{border-bottom:1px solid var(--ink);padding:0 0 7px;font-weight:650}
+.status-tag{padding:8px 12px;border:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.muted-feature{opacity:.58}
+.rango-hero{padding-top:130px;padding-bottom:80px}
+.rango-hero h1{font-size:clamp(3.5rem,7vw,7.9rem);max-width:1080px;color:var(--ink)}
+.dark-lede{color:#514c44;max-width:760px}
+.rango-actions{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.primary-button,.secondary-button,.light-button{min-height:48px;padding:0 18px;font-weight:650;font-size:.9rem}
+.primary-button{background:var(--ink);color:#fff}
+.secondary-button{border:1px solid var(--ink)}
+.services-section{padding-top:20px}
+.service-row{display:grid;grid-template-columns:70px minmax(0,1fr) 260px;gap:26px;align-items:start;padding:34px 0;border-top:1px solid var(--line)}
+.service-row:last-child{border-bottom:1px solid var(--line)}
+.service-index{font-size:.78rem;color:var(--muted);padding-top:7px}
+.service-main h2{margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2rem,3.5vw,3.35rem);letter-spacing:-.025em}
+.service-main p:not(.project-kicker){margin:0;max-width:680px;color:#514c44;line-height:1.6}
+.service-meta{display:flex;flex-direction:column;gap:8px;padding-top:24px}
+.service-meta strong{font-size:1rem}
+.service-meta span{color:var(--muted);font-size:.85rem;line-height:1.4}
+.proof-section{padding-top:70px}
+.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.proof-grid>div{padding:28px 28px 28px 0;border-right:1px solid var(--line)}
+.proof-grid>div:not(:first-child){padding-left:28px}
+.proof-grid>div:last-child{border-right:0}
+.proof-number{color:var(--muted);font-size:.76rem}
+.proof-grid h3{margin:28px 0 12px;font-size:1.1rem}
+.proof-grid p{color:#575248;line-height:1.6}
+.contact-band{background:#090909;color:#fff;padding:80px 0}
+.contact-band-inner{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.contact-band h2{font-size:clamp(2.8rem,6vw,6rem);line-height:1;margin:0 0 20px}
+.contact-band p:not(.eyebrow){color:rgba(255,255,255,.66);max-width:660px;line-height:1.6}
+.light-button{border:1px solid rgba(255,255,255,.5);color:#fff}
+.site-footer{min-height:100px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.site-footer a{text-decoration:none}
+@media(max-width:820px){
+  .portal{grid-template-columns:1fr}
+  .portal-panel{min-height:max(520px,70svh)}
+  .portal-copy{left:24px;right:20px;bottom:26px}
+  .portal h1{font-size:clamp(2rem,8vw,3.3rem)}
+  .home-footer{display:none}
+  .topbar,.site-header{padding-inline:20px}
+  .topnav{gap:18px}
+  .shell{width:min(var(--max),calc(100% - 40px))}
+  .hero{min-height:62vh}
+  .hero-content{padding-bottom:48px}
+  .section{padding-top:70px;padding-bottom:70px}
+  .project-feature,.contact-band-inner{grid-template-columns:1fr;align-items:start}
+  .service-row{grid-template-columns:42px 1fr}
+  .service-meta{grid-column:2;padding-top:4px}
+  .proof-grid{grid-template-columns:1fr}
+  .proof-grid>div,.proof-grid>div:not(:first-child){border-right:0;border-bottom:1px solid var(--line);padding:26px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+
+/* v1.1 — compact cinematic heroes + universe switch */
+
+.site-header{
+  position:relative;
+  height:78px;
+  padding:0 clamp(22px,3vw,42px);
+  background:rgba(243,240,233,.96);
+  backdrop-filter:blur(12px);
+}
+
+.section-switch{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.section-current,
+.section-jump{
+  min-height:42px;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:.88rem;
+  line-height:1;
+}
+
+.section-current{
+  padding:0 8px;
+  font-weight:650;
+}
+
+.section-jump{
+  padding:0 14px 0 16px;
+  border:1px solid rgba(17,17,17,.16);
+  background:rgba(255,255,255,.42);
+  text-decoration:none;
+  transition:background .25s ease,border-color .25s ease,transform .25s ease;
+}
+
+.section-jump:hover{
+  background:#fff;
+  border-color:rgba(17,17,17,.34);
+  transform:translateY(-1px);
+}
+
+.section-arrow{
+  font-size:1rem;
+  opacity:.62;
+}
+
+.section-arrow.reverse{order:-1}
+
+.mini-symbol{
+  width:18px;
+  height:18px;
+  display:inline-block;
+  flex:0 0 18px;
+  position:relative;
+}
+
+.mini-sun{
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 38% 34%,#fff7b5 0 12%,#ffd747 24%,#ff9500 56%,#d84300 78%,#7d1700 100%);
+  box-shadow:0 0 9px rgba(255,145,0,.45);
+}
+
+.mini-sun::after{
+  content:"";
+  position:absolute;
+  inset:-4px;
+  border-radius:50%;
+  border:1px solid rgba(255,153,0,.32);
+}
+
+.mini-hole{
+  border-radius:50%;
+  background:#050505;
+  box-shadow:
+    0 0 0 2px #ffeab2,
+    0 0 8px 2px rgba(255,142,38,.55);
+}
+
+.mini-hole::after{
+  content:"";
+  position:absolute;
+  left:-5px;
+  right:-5px;
+  top:7px;
+  height:3px;
+  border-radius:50%;
+  background:linear-gradient(90deg,#8b2410,#ffe8a2,#fff8df,#f06a1d,#7d1b0d);
+  transform:rotate(-8deg);
+}
+
+.hero{
+  min-height:clamp(500px,64vh,680px);
+  max-height:720px;
+}
+
+.hero-content{
+  padding-top:88px;
+  padding-bottom:54px;
+  max-width:var(--max);
+}
+
+.hero h1{
+  font-size:clamp(3rem,5.2vw,6.25rem);
+  max-width:760px;
+  line-height:.96;
+}
+
+.hero .lede{
+  max-width:650px;
+  font-size:clamp(1rem,1.45vw,1.2rem);
+  margin-top:22px;
+}
+
+.hero-media{
+  background-size:cover;
+  background-position:center;
+  transform:scale(1.015);
+}
+
+.hero-sun .hero-media{
+  background-position:center right;
+  animation:none;
+}
+
+
+.hero-overlay{
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.84) 0%,rgba(0,0,0,.58) 34%,rgba(0,0,0,.18) 62%,rgba(0,0,0,.08) 100%),
+    linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,.02) 60%);
+}
+
+.hero-scroll-cue{
+  margin-top:30px;
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  color:rgba(255,255,255,.78);
+  font-size:.82rem;
+  text-decoration:none;
+  border-bottom:1px solid rgba(255,255,255,.34);
+  padding-bottom:6px;
+}
+
+@media(max-width:820px){
+  .site-header{
+    height:auto;
+    min-height:74px;
+    gap:18px;
+  }
+
+  .section-switch{
+    gap:6px;
+  }
+
+  .section-current,
+  .section-jump{
+    min-height:38px;
+    font-size:.8rem;
+  }
+
+  .section-current{
+    padding:0 4px;
+  }
+
+  .section-jump{
+    padding:0 10px;
+  }
+
+  .section-jump .mini-symbol{
+    display:none;
+  }
+
+  .hero{
+    min-height:clamp(460px,58vh,600px);
+  }
+
+  .hero-content{
+    padding-top:70px;
+    padding-bottom:42px;
+  }
+
+  .hero h1{
+    font-size:clamp(2.6rem,11vw,4.7rem);
+    max-width:620px;
+  }
+
+  .hero .lede{
+    max-width:560px;
+  }
+
+  .hero-sun .hero-media{
+    background-position:60% center;
+  }
+
+
+  .hero-overlay{
+    background:
+      linear-gradient(90deg,rgba(0,0,0,.84),rgba(0,0,0,.48) 58%,rgba(0,0,0,.16)),
+      linear-gradient(to top,rgba(0,0,0,.66),rgba(0,0,0,.04) 58%);
+  }
+}
+
+@media(max-width:560px){
+  .site-header{
+    align-items:center;
+    padding-top:12px;
+    padding-bottom:12px;
+  }
+
+  .section-current span:last-child,
+  .section-jump>span:first-child{
+    display:none;
+  }
+
+  .section-current{
+    min-width:34px;
+    justify-content:center;
+  }
+
+  .section-jump{
+    min-width:72px;
+    justify-content:center;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .hero-sun .hero-media{
+    animation:none!important;
+  }
+}
+
+
+/* Solar surface: fixed observational photograph, localized luminosity masks.
+   All three emissions share one 12-second period and identical endpoints. */
+.hero-sun{background:#020202;isolation:isolate}
+.hero-sun .solar-space{
+  background:radial-gradient(ellipse at 82% 48%,rgba(62,22,3,.18),transparent 46%),#020202;
+  animation:none;
+  transform:none;
+}
+.solar-stage{
+  position:absolute;
+  z-index:-2;
+  width:min(58vw,790px);
+  aspect-ratio:1;
+  right:clamp(-72px,-2vw,0px);
+  top:50%;
+  transform:translateY(-50%);
+  pointer-events:none;
+  isolation:isolate;
+}
+.solar-disc{
+  position:absolute;
+  inset:0;
+  background:url("../assets/solar-surface.jpg") center / contain no-repeat;
+  isolation:isolate;
+}
+.portal-sun .portal-image,
+.portal-sun:hover .portal-image{
+  background-image:url("../assets/solar-surface.jpg");
+  /* Original cover diameter × 0.75, with the solar rim centered. */
+  background-size:min(100%,max(37.5vw,75svh)) auto;
+  background-position:center;
+  background-repeat:no-repeat;
+  transform:none;
+  filter:contrast(1.30) saturate(1.40) hue-rotate(-14deg);
+  transition:none;
+  isolation:isolate;
+  /* Only feather the outermost solar corona. The disc, its color,
+     the image scale, and all three synchronized activity masks stay untouched.
+     The radius is tied to the existing 1:1 background-image diameter. */
+  --solar-edge-diameter:min(50vw,max(37.5vw,75svh));
+  -webkit-mask-image:radial-gradient(circle at center,
+    #000 0,
+    #000 calc(var(--solar-edge-diameter) * .405),
+    rgba(0,0,0,.94) calc(var(--solar-edge-diameter) * .42),
+    rgba(0,0,0,.60) calc(var(--solar-edge-diameter) * .445),
+    rgba(0,0,0,.20) calc(var(--solar-edge-diameter) * .47),
+    transparent calc(var(--solar-edge-diameter) * .50));
+  mask-image:radial-gradient(circle at center,
+    #000 0,
+    #000 calc(var(--solar-edge-diameter) * .405),
+    rgba(0,0,0,.94) calc(var(--solar-edge-diameter) * .42),
+    rgba(0,0,0,.60) calc(var(--solar-edge-diameter) * .445),
+    rgba(0,0,0,.20) calc(var(--solar-edge-diameter) * .47),
+    transparent calc(var(--solar-edge-diameter) * .50));
+}
+.solar-emission{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:inherit;
+  mix-blend-mode:screen;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  /* Explicit alignment below: mask and photo always use the same geometry. */
+  -webkit-mask-position:center;
+  mask-position:center;
+  -webkit-mask-size:contain;
+  mask-size:contain;
+  animation:solar-emission 12s ease-in-out infinite;
+}
+.solar-emission:nth-child(1){
+  -webkit-mask-image:url("../assets/solar-mask-0.png");
+  mask-image:url("../assets/solar-mask-0.png");
+}
+.solar-emission:nth-child(2){
+  -webkit-mask-image:url("../assets/solar-mask-1.png");
+  mask-image:url("../assets/solar-mask-1.png");
+  animation-name:solar-emission-west;
+}
+.solar-emission:nth-child(3){
+  -webkit-mask-image:url("../assets/solar-mask-2.png");
+  mask-image:url("../assets/solar-mask-2.png");
+  animation-name:solar-emission-south;
+}
+.portal-sun .solar-emission{
+  /* Keep active regions and alpha masks aligned with the photograph. */
+  -webkit-mask-size:min(100%,max(37.5vw,75svh)) auto;
+  mask-size:min(100%,max(37.5vw,75svh)) auto;
+  -webkit-mask-position:center;
+  mask-position:center;
+}
+@keyframes solar-emission{
+  0%,100%{opacity:.12}
+  50%{opacity:.42}
+}
+@keyframes solar-emission-west{
+  0%,100%{opacity:.3}
+  20%{opacity:.42}
+  70%{opacity:.12}
+}
+@keyframes solar-emission-south{
+  0%,100%{opacity:.3}
+  30%{opacity:.12}
+  80%{opacity:.42}
+}
+.hero-sun .hero-overlay{
+  display:none;
+}
+.hero-sun .hero-content{position:relative;z-index:1}
+/* Protect only the letterforms; leave the solar photograph unobscured. */
+.studio-page .hero-sun .hero-content{
+  text-shadow:0 1px 2px rgba(0,0,0,.95),0 2px 6px rgba(0,0,0,.8);
+}
+.studio-page .hero-sun .lede,
+.studio-page .hero-sun .hero-scroll-cue,
+.studio-page .hero-sun .solar-credit{color:#fff}
+.hero-sun .hero-content h1{max-width:675px}
+.solar-credit{margin:22px 0 0;font-size:.69rem;color:rgba(255,255,255,.46);line-height:1.4}
+.solar-credit a{text-underline-offset:3px}
+.solar-credit a:hover{color:rgba(255,255,255,.83)}
+@media(max-width:820px){
+  .solar-stage{width:min(88vw,625px);right:-24vw;top:44%}
+  .solar-credit{max-width:340px;font-size:.64rem}
+}
+@media(max-width:560px){
+  .solar-stage{width:112vw;right:-55vw;top:41%}
+  .hero-sun .hero-content{padding-bottom:38px}
+}
+@media(prefers-reduced-motion:reduce){
+  .solar-emission{animation:none!important;opacity:.12}
+}
+
+/* Original black hole: fixed geometry, texture motion only inside the disk. */
+.hole-stage{position:relative;aspect-ratio:16/9;isolation:isolate;pointer-events:none;overflow:hidden}
+.hole-original{display:block;width:100%;height:100%;object-fit:contain}
+.hole-flow{position:absolute;inset:0;mask:url("../assets/black-hole-disk-mask.svg") center / 100% 100% no-repeat;-webkit-mask:url("../assets/black-hole-disk-mask.svg") center / 100% 100% no-repeat}
+.hole-flow>span{position:absolute;inset:0;background:url("../assets/black-hole-original.webp") center / 100% 100% no-repeat;opacity:.32;animation:disk-flow 10s ease-in-out infinite;will-change:transform}
+@keyframes disk-flow{0%,100%{transform:translate(0,0)}25%{transform:translate(.18%,-.08%)}75%{transform:translate(-.18%,.08%)}}
+.hero-hole{background:#160e09;display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,2fr);align-items:center;max-height:none;min-height:500px}
+.hero-hole .hole-stage{grid-column:2;grid-row:1;width:100%}
+.hero-hole .hero-content{grid-column:1;grid-row:1;width:auto;margin:0;padding:48px 24px 48px clamp(24px,4vw,64px)}
+.hero-hole h1{font-size:clamp(2.8rem,4.2vw,5rem)}
+.hero-hole .lede,.hero-hole .hero-scroll-cue{color:#fff}
+.portal-hole{background:#050303}
+.portal-sun{background:#000}
+.portal-hole .hole-stage{
+  position:absolute;inset:0;z-index:0;
+  width:100%;height:100%;aspect-ratio:auto;
+}
+.portal-hole .hole-original{
+  width:100%;height:100%;
+  object-fit:cover;object-position:66% center;
+}
+.portal-hole .hole-flow{
+  -webkit-mask-size:cover;mask-size:cover;
+  -webkit-mask-position:66% center;mask-position:66% center;
+}
+.portal-hole .hole-flow>span{
+  background-size:cover;background-position:66% center;
+}
+/* The original 16:9 image covers each portal without an extra zoom:
+   the horizontal focal point keeps the full black-hole shadow in view. */
+.portal-hole .hole-original,
+.portal-hole .hole-flow{transform:none}
+@media(min-width:821px){
+  .portal-sun .portal-copy,
+  .portal-hole .portal-copy{bottom:clamp(52px,6.5vh,78px)}
+}
+/* Preserve white navigation text over the vivid solar image. */
+.topbar{mix-blend-mode:normal;text-shadow:0 1px 8px rgba(0,0,0,.94),0 0 12px rgba(0,0,0,.65)}
+@media(max-width:820px){
+.hero-hole{display:flex;flex-direction:column;align-items:stretch}
+.hero-hole .hole-stage{order:0}
+.hero-hole .hero-content{order:1;padding:32px 20px 42px}
+.hero-hole h1{font-size:clamp(2.6rem,9vw,4.7rem)}
+.portal-sun .portal-image,
+.portal-sun:hover .portal-image{
+  background-size:max(75vw,37.5svh) auto;
+  --solar-edge-diameter:max(75vw,37.5svh);
+}
+.portal-sun .solar-emission{
+  -webkit-mask-size:max(75vw,37.5svh) auto;
+  mask-size:max(75vw,37.5svh) auto;
+}
+}
+@media(prefers-reduced-motion:reduce){.hole-flow{display:none}.hole-flow>span{animation:none!important;will-change:auto}}
+
+
+/* Rango B only. Preserve the portal and Studio/Projects visual system. */
+.rb-page{--rb-paper:#f4f1e9;--rb-ink:#20211f;--rb-muted:#59594f;--rb-rule:#c9c6ba;--rb-accent:#865438;--rb-green:#108a00;color:var(--rb-ink);background:var(--rb-paper);min-height:100vh;line-height:1.55}
+.rb-page *{box-sizing:border-box}
+.rb-page a:focus-visible{outline:3px solid #885f29;outline-offset:4px}
+.rb-skip{position:absolute;left:1rem;top:-100px;z-index:100;background:var(--rb-paper);padding:12px}
+.rb-skip:focus{top:8px}
+.rb-wrap{width:min(100% - 2 * clamp(20px,5.3vw,90px),1360px);margin-inline:auto}
+.rb-header{background:var(--rb-paper);height:72px;min-height:72px;position:relative;border-color:var(--rb-rule);backdrop-filter:none}
+.rb-nav{display:flex;align-items:center;gap:clamp(15px,2.5vw,34px)}
+.rb-nav a{display:flex;align-items:center;gap:9px;text-decoration:none;font-size:14px}
+.rb-nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.rb-nav .mini-symbol{display:inline-block}
+.rb-kicker{font-size:11px;font-weight:680;letter-spacing:.13em;line-height:1.4;color:var(--rb-muted);margin:0 0 18px}
+.rb-kicker a{text-decoration:none}
+.rb-kicker a:hover{text-decoration:underline}
+.rb-hero{padding-top:clamp(32px,4vw,66px);padding-bottom:clamp(28px,4vw,58px)}
+.rb-hero-content{display:grid;grid-template-columns:1.05fr .95fr;align-items:end;gap:clamp(24px,5vw,100px)}
+.rb-hero h1,.rb-detail h1{font-weight:520;letter-spacing:-.062em;line-height:.98;font-size:clamp(42px,5.1vw,76px);margin:0;color:var(--rb-ink)}
+.rb-intro{font-size:clamp(16px,1.5vw,22px);font-weight:400;line-height:1.5;margin:0 0 15px;max-width:530px}
+.rb-hero-note{margin:0;font-size:13px;color:var(--rb-muted)}
+.rb-section-label{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px;border-bottom:1px solid var(--rb-ink)}
+.rb-section-label h2{font-size:14px;font-weight:700;margin:0;letter-spacing:.02em}
+.rb-section-label span{font-size:12px;color:var(--rb-muted)}
+.rb-service{position:relative;isolation:isolate;display:grid;grid-template-columns:50px minmax(0,1fr) 145px 44px;gap:clamp(12px,2.3vw,36px);align-items:center;padding:clamp(25px,3vw,38px) 16px;min-height:130px;border-bottom:1px solid var(--rb-rule);text-decoration:none;overflow:hidden;transition:background .3s ease}
+.rb-service-media{position:absolute;inset:0 0 0 38%;z-index:-2;opacity:0;overflow:hidden;transition:opacity .38s ease}
+.rb-service-media img{width:100%;height:100%;object-fit:cover;object-position:center 50%;display:block;filter:saturate(.68);transform:scale(1.025)}
+.rb-service::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;background:linear-gradient(90deg,var(--rb-paper) 0%,var(--rb-paper) 36%,rgba(244,241,233,.94) 48%,rgba(244,241,233,.62) 62%,rgba(244,241,233,.24) 100%);transition:opacity .38s ease}
+.rb-service:hover,.rb-service:focus-visible{background:#ece6d8}
+.rb-service:hover .rb-service-media,.rb-service:focus-visible .rb-service-media,.rb-service:hover::before,.rb-service:focus-visible::before{opacity:1}
+.rb-service:hover .rb-service-media img,.rb-service:focus-visible .rb-service-media img{animation:rb-photo-motion 9s ease-in-out infinite}
+@keyframes rb-photo-motion{0%,100%{transform:scale(1.025)}50%{transform:scale(1.10) translateX(-1%)}}
+.rb-number{font-size:13px;align-self:start;margin-top:8px;color:var(--rb-muted);font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.rb-service-copy{position:relative;max-width:700px}
+.rb-service-copy h2{font-size:clamp(23px,2.55vw,38px);font-weight:510;line-height:1.12;letter-spacing:-.035em;margin:0 0 8px}
+.rb-service-copy p{margin:0;max-width:590px;font-size:15px;line-height:1.5}
+.rb-service-meta{justify-self:end;display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap;position:relative;padding:5px 9px;background:var(--rb-paper)}
+.rb-service-meta strong{font-weight:650;font-size:18px;font-variant-numeric:tabular-nums}
+.rb-service-meta span{font-size:12px;color:var(--rb-muted)}
+.rb-service-arrow{justify-self:end;width:41px;height:41px;display:grid;place-items:center;font-size:23px;line-height:1;border:1px solid var(--rb-rule);background:var(--rb-paper);transition:background .2s,color .2s}
+.rb-service:hover .rb-service-arrow,.rb-service:focus-visible .rb-service-arrow{background:var(--rb-ink);color:var(--rb-paper);border-color:var(--rb-ink)}
+.rb-trust{margin:clamp(50px,7vw,105px) auto 0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);background:#d8ccba;max-width:1600px;border-block:1px solid #c4b49e}
+.rb-trust-copy{padding:clamp(35px,5.4vw,86px)}
+.rb-trust h2,.rb-evidence h2,.rb-contact h2,.rb-detail-bottom h2{font-size:clamp(31px,3.2vw,52px);font-weight:510;letter-spacing:-.048em;line-height:1.06;margin:0 0 16px}
+.rb-trust-intro{font-size:19px;margin:0 0 28px;max-width:490px}
+.rb-trust-list{margin:0 0 28px;border-top:1px solid #a99b86}
+.rb-trust-list div{padding:14px 0;border-bottom:1px solid #a99b86}
+.rb-trust-list dt{font-weight:670;font-size:15px;margin-bottom:3px}
+.rb-trust-list dd{margin:0;font-size:14px;line-height:1.6;max-width:530px}
+.rb-trust-image{position:relative;min-width:0;margin:0;overflow:hidden;min-height:100%;background:#6d645b}
+.rb-trust-image img{width:100%;height:100%;object-fit:cover;object-position:48% center;display:block;position:absolute}
+.rb-trust-image figcaption{position:absolute;bottom:0;left:0;right:0;background:#292720e8;color:#fff;letter-spacing:.035em;padding:14px 24px;font-size:12px}
+.rb-upwork{display:inline-flex;align-items:center;justify-content:center;gap:11px;text-decoration:none;background:var(--rb-paper);border:1px solid #67665b;color:var(--rb-ink);font-weight:660;font-size:14px;padding:12px 16px;min-height:49px;max-width:100%;transition:background .2s ease;line-height:1.2}
+.rb-upwork img,.rb-social img{width:24px;height:24px;object-fit:contain;flex-shrink:0}
+.rb-upwork:hover{background:#fff;border-color:var(--rb-green)}
+.rb-upwork span{margin-left:4px}
+.rb-textlink{display:table;font-size:13px;text-underline-offset:4px;font-weight:550;margin-top:16px}
+.rb-evidence{padding-block:clamp(55px,7vw,95px)}
+.rb-evidence-heading{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:end;margin-bottom:24px}
+.rb-evidence-heading p{font-size:16px;max-width:530px;margin:0 0 8px;color:var(--rb-muted)}
+.rb-evidence-list{border-top:1px solid var(--rb-ink)}
+.rb-evidence-list article{display:grid;grid-template-columns:42px 1fr;gap:18px;border-bottom:1px solid var(--rb-rule);padding:20px 0}
+.rb-evidence-list article>span{font-size:12px;letter-spacing:.08em;color:var(--rb-muted);padding-top:5px}
+.rb-evidence-list h3{font-size:19px;line-height:1.2;font-weight:620;margin:0 0 6px}
+.rb-evidence-list p{font-size:14px;margin:0;color:var(--rb-muted)}
+.rb-contact{border-top:1px solid var(--rb-ink);display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:32px 45px}
+.rb-contact h2{font-size:clamp(26px,2.6vw,38px);margin-bottom:10px}
+.rb-contact p{margin:0;font-size:15px;color:var(--rb-muted)}
+.rb-footer{display:flex;align-items:center;justify-content:space-between;gap:15px;border-top:1px solid var(--rb-rule);padding-block:22px 28px}
+.rb-footer small{display:block;font-size:11px;color:var(--rb-muted);margin-top:4px}
+.rb-footer nav{display:flex;align-items:center;gap:clamp(14px,2vw,30px);flex-wrap:wrap;font-size:13px}
+.rb-footer nav a{text-decoration:none}
+.rb-footer nav a:hover{text-decoration:underline}
+.rb-social{display:inline-flex;align-items:center;gap:7px;font-weight:650}
+.rb-social img{width:20px;height:20px}
+.rb-detail{padding-top:32px}
+.rb-back{display:table;font-size:14px;text-underline-offset:5px;margin-bottom:28px}
+.rb-detail-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,70px);align-items:center;padding-bottom:40px;border-bottom:1px solid var(--rb-ink)}
+.rb-detail h1{font-size:clamp(42px,5vw,68px);margin-bottom:20px}
+.rb-detail-price{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;margin:25px 0 18px}
+.rb-detail-price strong{font-size:30px;font-weight:600;letter-spacing:-.04em}
+.rb-detail-price span{font-size:14px;color:var(--rb-muted)}
+.rb-detail-photo{position:relative;margin:0;aspect-ratio:5/4;background:#d1c8b9;overflow:hidden}
+.rb-detail-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.75)}
+.rb-detail-photo span{position:absolute;bottom:8px;right:8px;background:var(--rb-paper);padding:4px 8px;font-size:11px}
+.rb-detail-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 55px;margin-bottom:35px}
+.rb-detail-content>div{padding:28px 0;border-bottom:1px solid var(--rb-rule)}
+.rb-detail-content h2{font-size:23px;line-height:1.2;font-weight:580;letter-spacing:-.02em;margin:0 0 13px}
+.rb-detail-content p,.rb-detail-content li{font-size:15px}
+.rb-detail-content p{margin:0}
+.rb-detail-content ul{margin:0;padding-left:17px}
+.rb-detail-content li+li{margin-top:8px}
+.rb-detail-bottom{display:flex;align-items:center;justify-content:space-between;gap:25px;background:#d8ccba;padding:32px;margin-bottom:48px}
+.rb-detail-bottom>div{max-width:610px}
+.rb-detail-bottom h2{font-size:clamp(25px,2.6vw,36px)}
+.rb-detail-bottom p{font-size:15px;margin:0}
+@media(max-width:760px){
+.rb-header{height:66px;min-height:66px;padding:0 20px}
+.rb-nav{gap:16px}.rb-nav a{gap:7px;font-size:12px}.rb-nav .mini-symbol{width:13px;height:13px;flex-basis:13px}.rb-nav .mini-hole::after{top:5px}
+.rb-hero-content,.rb-evidence-heading,.rb-detail-hero,.rb-detail-content{grid-template-columns:1fr;gap:18px}
+.rb-hero h1{font-size:clamp(41px,8.5vw,62px)}
+.rb-service{grid-template-columns:29px minmax(0,1fr) 34px;gap:8px 12px;padding:22px 0 22px 4px;min-height:172px}
+.rb-number{grid-column:1;grid-row:1;margin-top:5px}
+.rb-service-copy{grid-column:2;grid-row:1;max-width:100%}
+.rb-service-copy h2{font-size:24px;margin-bottom:5px}
+.rb-service-copy p{font-size:14px;line-height:1.45;padding-right:4px}
+.rb-service-meta{grid-column:2;grid-row:2;justify-self:start;align-items:flex-start;padding:0 5px 0 0;background:transparent}
+.rb-service-meta strong{font-size:16px}
+.rb-service-arrow{grid-column:3;grid-row:1 / 3;width:33px;height:33px;font-size:19px}
+.rb-service-media{inset:0 0 0 56%;opacity:.32}.rb-service::before{opacity:1;background:linear-gradient(90deg,var(--rb-paper) 0%,var(--rb-paper) 56%,rgba(244,241,233,.72) 77%,rgba(244,241,233,.48) 100%)}
+.rb-trust{grid-template-columns:1fr}.rb-trust-copy{padding:35px 20px}.rb-trust-image{height:260px;min-height:0}.rb-trust-image img{object-position:center 50%}
+.rb-evidence-heading h2{margin-bottom:0}.rb-evidence-list article{grid-template-columns:26px 1fr;gap:10px}
+.rb-contact,.rb-detail-bottom{align-items:flex-start;flex-direction:column}
+.rb-footer{align-items:flex-start;flex-direction:column}
+.rb-detail-photo{aspect-ratio:3/2}.rb-detail-content{gap:0}.rb-detail-bottom{padding:22px}
+}
+@media(hover:none){.rb-service-media{opacity:.32}.rb-service::before{opacity:1}.rb-service .rb-service-media img{animation:none!important}.rb-service:active .rb-service-media{opacity:.5}}
+@media(prefers-reduced-motion:reduce){.rb-service .rb-service-media img{animation:none!important;transform:none}}
+.rb-service-media:has(img[src$="readiness.jpg"]) img{object-position:center 73%}
+.rb-detail-photo img[src$="readiness.jpg"]{object-position:center 73%}
+.rb-trust-image img{filter:brightness(1.16)}
+
+main[hidden]{display:none!important}
+/* Private material and layout study — not a deployment. */
+.rb-page{--rb-paper:#fff;--rb-ink:#171819;--rb-muted:#54575a;--rb-rule:#d1d1d1;--rb-accent:#222}
+.rb-service:hover,.rb-service:focus-visible{background:#fff}
+.rb-service::before{background:linear-gradient(90deg,#fff 0%,#fff 36%,rgba(255,255,255,.94) 48%,rgba(255,255,255,.62) 62%,rgba(255,255,255,.24) 100%)}
+.rb-service-meta{background:white}
+.rb-trust{width:min(100% - 2 * clamp(20px,5.3vw,90px),1360px);max-width:none;background:white;border-block:1px solid #171819;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,5vw,76px);align-items:center;padding:clamp(28px,4vw,60px) 0}
+.rb-trust-copy{padding:0}.rb-trust-list{border-top:1px solid #c8c8c8}.rb-trust-list div{border-color:#c8c8c8}
+.rb-trust-image{min-height:0;height:auto;aspect-ratio:4/5;background:#141414}
+.rb-trust-image img{filter:none;object-position:center}
+.rb-trust-image figcaption{background:rgba(17,17,17,.8)}
+.rb-evidence-list{display:none}.rb-evidence-heading{align-items:start;gap:35px}
+.rb-evidence-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.2vw,32px);padding-top:20px}
+.rb-evidence-gallery article{min-width:0}
+.rb-evidence-preview{position:relative;display:block;width:100%;padding:0;border:1px solid #c5c5c5;background:#fff;cursor:zoom-in}
+.rb-evidence-preview img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:contain}
+.rb-evidence-preview span{position:absolute;right:0;top:0;background:#181818;color:white;padding:6px 12px;font-size:19px}
+.rb-evidence-type{font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:16px 0 3px;color:#555}
+.rb-evidence-gallery h3{font-size:23px;line-height:1.2;font-weight:600;margin:0 0 8px;letter-spacing:-.02em}
+.rb-evidence-gallery article p:last-child{margin:0;font-size:14px;color:#54575a}
+.rb-detail-bottom{background:#fff;border:1px solid #bdbdbd}
+.rb-detail-photo{background:#fff}
+.rb-carbon{position:relative;isolation:isolate;background-color:#151617;background-image:linear-gradient(rgba(12,13,14,.58),rgba(12,13,14,.58)),var(--forged-carbon);background-size:cover;background-position:center 55%;color:#fff}
+.rb-carbon-inner{padding:clamp(55px,7vw,104px) 0 25px}
+.rb-carbon-top{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,6vw,100px);align-items:start;padding-bottom:clamp(45px,6vw,85px)}
+.rb-carbon-brand{font-size:12px;font-weight:700;letter-spacing:.2em;color:#eee;margin:0 0 24px}
+.rb-carbon-brand span{letter-spacing:.13em;font-weight:450;margin-left:12px;color:#ddd}
+.rb-carbon-message h2{font-size:clamp(38px,4.5vw,68px);font-weight:510;line-height:1.05;letter-spacing:-.055em;margin:0 0 20px;color:#fff}
+.rb-carbon-message>p:not(.rb-carbon-brand){font-size:clamp(15px,1.5vw,19px);color:#eee;max-width:450px;line-height:1.5;margin:0 0 28px}
+.rb-carbon .rb-upwork{background:#fff;border-color:#fff;color:#151617}
+.rb-carbon-links{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:25px;padding-top:32px}
+.rb-carbon-links h3{color:#fff;font-size:14px;letter-spacing:.08em;margin:0 0 18px}
+.rb-carbon-links a{display:table;text-decoration:none;font-size:17px;color:#fff;margin-bottom:14px;line-height:1.35}
+.rb-carbon-links a:hover{text-decoration:underline;text-underline-offset:4px}
+.rb-carbon-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.55);padding-top:26px;gap:20px}
+.rb-carbon-bottom small{color:#eee;font-size:12px}
+.rb-carbon a:focus-visible{outline:3px solid white}
+#rb-evidence-dialog{max-width:min(1100px,94vw);width:100%;max-height:92vh;overflow:auto;border:0;padding:14px;background:white;color:#111}
+#rb-evidence-dialog::backdrop{background:rgba(0,0,0,.78)}
+.rb-dialog-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 12px}
+#rb-dialog-close{background:white;border:1px solid #171819;width:34px;height:34px;font-size:24px;cursor:pointer}
+#rb-dialog-img{width:100%;height:auto;display:block}
+@media(max-width:760px){
+.rb-trust{grid-template-columns:1fr;gap:28px}
+.rb-trust-image{height:auto;aspect-ratio:3/2}
+.rb-service-media{opacity:.32}.rb-service::before{opacity:1;background:linear-gradient(90deg,#fff 0%,#fff 56%,rgba(255,255,255,.72) 77%,rgba(255,255,255,.48) 100%)}
+.rb-evidence-gallery{grid-template-columns:1fr;gap:34px}
+.rb-carbon-top{grid-template-columns:1fr;gap:25px}.rb-carbon-links{padding-top:12px}
+.rb-carbon-inner{padding:45px 0 23px}.rb-carbon-links a{font-size:16px}
+}
+</style><!--Private reference: TAFNEX Classic Carbon design sheet https://tafnex.com/pages/design-gallery — image permission for public website not confirmed. Photo: olia danilevich / Pexels 4974920. Technical evidence: user-provided Upwork portfolio.--><style>:root{--forged-carbon:url("assets/rango-b-v8/bb40c40c79b12e64.jpg")}
+button{font:inherit;cursor:pointer}
+.actions,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+
+.controls button,#zoom button{border:1px solid #ccc;background:white;color:#181819;padding:7px 11px}
+.controls>button:not(#hold),#zoom button{background:#171819;color:white;border-color:#171819}
+.go,.rb-page .rb-upwork,.rb-carbon .rb-upwork{background:#08752a;color:white;border:none;text-decoration:none;display:inline-flex;align-items:center;gap:9px;padding:13px 18px;font-size:15px;font-weight:650}
+.go img,.rb-upwork img{filter:brightness(0) invert(1);width:23px;height:23px}
+.go.ink{background:#171819}
+.go:hover,.rb-page .rb-upwork:hover{background:#075721;color:white}
+.rb-service .rb-service-meta{background:transparent}
+.rb-service .rb-service-arrow{background:#171819;color:white;border:none;transition:.25s}
+.rb-service:is(:hover,:focus-visible) .rb-service-arrow{background:#14a800;color:#071304}
+.rb-service:is(:hover,:focus-visible) .rb-service-arrow:hover{background:#5ce600}
+.rb-service:active .rb-service-arrow{background:#108a00!important;color:white!important}
+@media(min-width:901px){
+.rb-service::before{background:linear-gradient(90deg,#fff 38%,#fffffff2 54%,#ffffffdc 63%,#080b1099 75%,#080b10dc 100%)}
+.rb-service-copy{max-width:min(52vw,690px)}
+.rb-service:is(:hover,:focus-visible) .rb-service-meta,.rb-service:is(:hover,:focus-visible) .rb-service-meta span{color:white;text-shadow:0 1px 5px #000}
+}
+.rb-evidence-heading p{font-size:clamp(20px,2vw,28px);font-weight:600;color:#171819;line-height:1.2;letter-spacing:-.03em}
+.actions{margin-top:17px;gap:7px}
+.actions .go{padding:10px 12px;font-size:13px}
+.actions img{width:19px;height:19px}
+.controls{justify-content:space-between;font-size:14px}
+.controls>button:not(#hold){font-size:26px;line-height:1;width:54px;height:44px}
+.controls>button:not(#hold):hover{background:#075721}
+output{font-variant-numeric:tabular-nums;margin-right:8px}
+#window{overflow:hidden;padding:20px 0;touch-action:pan-y}
+#track{display:flex;gap:22px;user-select:none}
+#track article{flex:0 0 calc((100% - 44px)/3);min-width:0;display:flex;flex-direction:column;transition:.35s;position:relative}
+#track article:is(:hover,:focus-within){transform:translateY(-7px);z-index:1}
+.shot{border:0;padding:0;width:100%;background:#0f202e;position:relative;aspect-ratio:1.6;overflow:hidden;margin-bottom:19px;color:white}
+.shot span{position:absolute;inset:0;display:grid;place-items:center;background:#122332;transition:opacity .55s}
+.shot img{width:100%;height:100%;position:absolute;object-fit:contain;pointer-events:none}
+.shot img[alt=Illustration]{object-fit:cover}
+.shot span:last-child{opacity:0}
+article:is(:hover,:focus-within) .shot span:last-child{opacity:1}
+.shot em{position:absolute;top:0;left:0;padding:6px 10px;background:#000c;font-size:12px;font-style:normal}
+.shot strong{font-size:clamp(19px,1.7vw,28px);text-align:left;padding:10%;line-height:1.2}
+#track small{text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+#track h3{font-size:23px;letter-spacing:-.025em;margin:4px 0}
+#track p{font-size:15px;line-height:1.5;margin:0 0 18px}
+#track .actions{margin-top:auto}
+#zoom{width:min(96vw,1250px);max-height:92vh;border:none;padding:20px}
+#zoom::backdrop{background:#000b}
+#zoom form{float:right}
+#zoom>div{display:flex;gap:15px;flex-wrap:wrap;clear:both}
+#zoom figure{flex:1 1 300px;margin:0}
+#zoom img{width:100%;max-height:68vh;object-fit:contain}
+.rb-trust{grid-template-columns:1.45fr 1fr;gap:6%;align-items:center}
+.rb-trust h2{display:block}
+.shield{float:left;display:grid;place-items:center;background:#006744;color:white;width:1.8em;height:2em;margin-right:.4em;clip-path:polygon(50% 0,95% 16%,91% 62%,78% 81%,50% 100%,22% 81%,9% 62%,5% 16%);font-weight:700}
+.rb-trust-intro{clear:both;font-size:clamp(19px,1.7vw,25px);color:#005438;font-weight:600;line-height:1.3}
+.rb-trust-list dt{font-size:17px}
+.rb-trust-list .rb-textlink{display:block;margin:7px 0 0}
+#reel{min-width:0}
+.frames{aspect-ratio:1.18;position:relative;background:#101718;overflow:hidden;margin-bottom:12px}
+.frames img{position:absolute;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .85s}
+.frames img.on{opacity:1}
+.frames img:nth-of-type(3){object-position:center 73%}
+.legend{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#061910f5);padding:25% 6% 6%;color:white}
+.legend strong{display:block;font-size:clamp(22px,2vw,32px);letter-spacing:-.03em}
+@media(max-width:1000px){#track article{flex-basis:calc((100% - 22px)/2)}}
+@media(max-width:900px){.rb-trust{grid-template-columns:1fr;gap:25px}.rb-service::before{background:linear-gradient(90deg,#fff 56%,#ffffffb8)}.frames{aspect-ratio:1.65}}
+@media(max-width:680px){#track article{flex-basis:100%}.rb-nav{gap:12px}.actions .go{padding:9px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#track .shot{display:block;flex-shrink:0}
+#track .shot span{overflow:hidden}
+#track .shot img{inset:0}
+
+.rb-trust .rb-upwork{background:#08752a;color:white}
+@media(min-width:901px) and (max-width:1180px){.rb-service::before{background:linear-gradient(90deg,#fff 38%,#ffffffe8 58%,#080b10bd 69%,#080b10e6 100%)}.rb-service-copy{max-width:43vw}}
+.rb-header {
+  --carbon-edge: max(30%, 138px);
+  --slant: 34px;
+  --edge-padding: clamp(20px, 2.2vw, 44px);
+  display:grid;
+  grid-template-columns:var(--carbon-edge) minmax(0,1fr) max-content;
+  grid-template-rows:minmax(0,1fr);
+  align-items:stretch;
+  background:#fff;
+  color:#111419;
+  isolation:isolate;
+  padding:0;
+  gap:0;
+}
+.rb-header::before {
+  content:"";
+  position:absolute;
+  inset:0 auto 0 0;
+  width:calc(var(--carbon-edge) + var(--slant) / 2);
+  clip-path:polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  background:linear-gradient(90deg,rgba(7,8,11,.53),rgba(7,8,11,.11) 68%),var(--forged-carbon) 50% 54%/clamp(365px,34vw,680px) auto;
+  background-color:#0e1014;
+  z-index:1;
+  pointer-events:none;
+}
+.rb-header .wordmark {
+  color:#fff;
+  grid-column:1;
+  grid-row:1;
+  justify-self:start;
+  align-self:center;
+  margin-inline-start:var(--edge-padding);
+  text-shadow:0 1px 4px #000,0 0 9px #0009;
+  z-index:2;
+}
+.rb-header .orbit {
+  position:relative;
+  min-width:0;
+  min-height:0;
+  grid-column:2;
+  grid-row:1;
+  margin:0 0 0 calc(-1px - var(--slant) / 2);
+  overflow:hidden;
+  pointer-events:none;
+}
+.orbit img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:60% 56%;
+  display:block;
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 85%,rgba(0,0,0,.89) 91%,transparent 100%);
+  mask-image:linear-gradient(90deg,#000 0%,#000 85%,rgba(0,0,0,.89) 91%,transparent 100%);
+}
+.rb-header .rb-nav {
+  grid-column:3;
+  grid-row:1;
+  align-self:stretch;
+  padding:0 var(--edge-padding);
+  z-index:2;
+  background:#fff;
+}
+.rb-header .rb-nav a{color:#111419;white-space:nowrap}
+@media(max-width:600px) {
+  .rb-header{--edge-padding:14px;--carbon-edge:max(29%,110px);--slant:22px}
+  .rb-header .wordmark{font-size:12px}
+  .rb-header .rb-nav{gap:14px}
+  .rb-header .rb-nav a{font-size:12px;gap:6px}
+  .rb-header .rb-nav .mini-symbol{width:13px;height:13px;flex-basis:13px}
+  .rb-header .mini-hole::after{top:5px}
+}
+@media(max-width:360px) {
+  .rb-header{--carbon-edge:94px;--edge-padding:9px;--slant:16px}
+  .rb-header .rb-nav{gap:10px}
+  .rb-header .rb-nav a{gap:5px}
+}
+</style><style>
+/* Evidence carousel: flat, continuous and controlled by the visitor. */
+#cases{position:relative;--car-arrow:48px}
+#window{overflow:hidden;overflow:clip;touch-action:pan-y pinch-zoom;cursor:grab;padding:14px 0 18px}
+#window:active,#cases.is-dragging #window,#cases.is-dragging #window *{cursor:grabbing!important}
+#track{will-change:transform;user-select:none;-webkit-user-select:none;user-drag:none}
+#track img{-webkit-user-drag:none;user-select:none}
+#track article{transition:transform .3s ease}
+#cases.is-moving #track article{transform:none;transition:none}
+#cases.is-moving .shot span:last-child{opacity:0}
+#cases .carousel-arrow{
+  position:absolute;z-index:5;top:50%;transform:translateY(-50%);
+  display:grid;place-items:center;width:var(--car-arrow);height:var(--car-arrow);
+  padding:0;border:0;border-radius:50%;background:transparent;
+  color:rgba(27,30,32,.48);transition:color .2s,background .2s;cursor:pointer;
+}
+#cases .carousel-arrow::before{
+  content:"";width:15px;height:15px;border:solid currentColor;border-width:0 2px 2px 0;
+  transform:rotate(135deg);margin-left:6px
+}
+#cases #next::before{transform:rotate(-45deg);margin-left:-6px}
+#cases #prev{right:calc(100% + 7px)}
+#cases #next{left:calc(100% + 7px)}
+#cases .carousel-arrow:is(:hover,:focus-visible){color:#151819;background:rgba(20,24,26,.055)}
+#cases .carousel-arrow:focus-visible{outline:2px solid #08752a;outline-offset:2px}
+#cases .carousel-arrow:active{color:#08752a}
+#track .actions{gap:6px}
+#track .actions .go{padding:7px 9px;font-size:11.5px;line-height:1.25;gap:6px;min-height:31px}
+#track .actions .go img{width:15px;height:15px}
+@media(max-width:1100px){
+  #cases{--car-arrow:38px}
+  #cases #prev{right:calc(100% + 1px)}
+  #cases #next{left:calc(100% + 1px)}
+}
+@media(max-width:750px){
+  #cases{--car-arrow:32px}
+  #window{margin-inline:15px}
+  #cases #prev{right:auto;left:-18px}
+  #cases #next{left:auto;right:-18px}
+  #cases .carousel-arrow::before{width:12px;height:12px}
+}
+</style>
+<style>
+/* V7 — compact evidence-to-protection transition and approved client-control layout. */
+.rb-evidence { padding-bottom: clamp(26px,2.8vw,42px); }
+.rb-trust {
+  margin-top: 0;
+  padding-block: clamp(30px,3.6vw,55px) clamp(40px,4vw,60px);
+  grid-template-columns: minmax(0,1.63fr) minmax(0,1fr);
+  gap:clamp(22px,3.8vw,58px);
+  align-items:center;
+  background:#fff;
+}
+.rb-trust-copy { min-width:0; }
+.rb-trust-copy .rb-kicker { margin-bottom:17px; }
+.rb-trust #trust-title {
+  display:flex; align-items:center; gap:clamp(18px,2vw,28px);
+  margin:0;
+  font-size:clamp(34px,3.45vw,52px);
+  line-height:1.03;
+  font-weight:600;
+  letter-spacing:-.045em;
+}
+.trust-shield {
+  display:block; width:clamp(70px,6.3vw,91px); height:clamp(86px,7.7vw,111px);
+  flex:none;
+}
+.rb-trust-intro {
+  clear:none;
+  max-width:none;
+  margin:17px 0 32px;
+  font-size:clamp(19px,1.55vw,23px);
+  font-weight:620;
+  color:#065F46;
+  line-height:1.34;
+}
+.rb-trust-list {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:clamp(22px,2.4vw,34px);
+  row-gap:0; border:0; margin:0;
+}
+.rb-trust-list .trust-entry {
+  display:flex; flex-direction:column; align-items:flex-start;
+  min-width:0; padding:0 0 24px; margin:0;
+  border-bottom:1px solid #e0e3e1;
+}
+.rb-trust-list .trust-entry:nth-child(n+3) { padding-top:22px; padding-bottom:26px; }
+.trust-icon {
+  width:30px; height:30px; color:#065F46; display:block;
+  margin-bottom:11px; flex:none;
+}
+.rb-trust-list .trust-entry dt {
+  font-size:clamp(20px,1.65vw,25px);
+  font-weight:650; letter-spacing:-.025em; line-height:1.17;
+  margin:0 0 9px; color:#171819;
+}
+.rb-trust-list .trust-entry dd {
+  margin:0; color:#404542; line-height:1.5;
+  font-size:clamp(13px,1.05vw,15px); max-width:none;
+}
+.rb-trust-list .trust-entry .trust-promise {
+  display:block; color:#065F46; font-weight:640; font-size:clamp(14px,1.12vw,16px);
+  line-height:1.35; margin-bottom:8px;
+}
+.trust-contract {
+  display:flex; align-items:flex-start; gap:12px; margin:23px 0 16px;
+}
+.trust-contract .trust-icon { width:22px; height:22px; margin:2px 0 0; }
+.trust-contract p { margin:0; line-height:1.45; font-weight:600; font-size:15px; }
+.trust-contract .rb-textlink { display:inline-block; font-size:13px; margin:4px 0 0; color:#505652; font-weight:400; }
+.rb-trust .rb-upwork {
+  display:flex; width:100%; min-height:50px; border-radius:3px;
+  justify-content:center; background:#08752a; color:#fff;
+}
+#reel { min-width:0; }
+#reel .frames {
+  display:block; width:100%; aspect-ratio:1.22; position:relative;
+  border:0; padding:0; overflow:hidden; background:#101718;
+  margin:0; cursor:pointer;
+}
+#reel .frames img {
+  inset:0; margin:0; opacity:0; transition:opacity 350ms ease-in-out;
+  width:100%; height:100%; object-fit:cover; object-position:center;
+}
+#reel .frames img.on { opacity:1; }
+#reel .frames img:last-child { object-position:57% center; }
+#reel .frames:focus-visible { outline:2px solid #065F46; outline-offset:4px; }
+#reel .photo-note { margin:7px 0 0; font-size:11px; color:#606562; text-align:right; }
+@media(max-width:900px){
+  .rb-trust { grid-template-columns:1fr; gap:28px; }
+  #reel .frames { aspect-ratio:1.65; }
+  .rb-trust-list { column-gap:22px; }
+}
+@media(max-width:500px){
+  .rb-trust-list { grid-template-columns:1fr; }
+  .rb-trust-list .trust-entry:nth-child(n+2) {padding-top:18px;padding-bottom:19px}
+  .rb-trust #trust-title { font-size:clamp(31px,8vw,43px); gap:15px; }
+  .trust-shield {width:67px;height:82px}
+  .rb-trust-intro { margin-bottom:25px; }
+  .trust-contract p { font-size:14px }
+  #reel .frames { aspect-ratio:1.38; }
+}
+@media(prefers-reduced-motion:reduce){ #reel .frames img { transition:none; } }
+</style>
+<style>
+/* V8: approved footer profile links only — preserve the V7 footer composition. */
+.rb-carbon-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
+.rb-carbon-bottom>.wordmark{justify-self:start}
+.rb-carbon-bottom>small{justify-self:end;text-align:right}
+.rb-carbon-platforms{display:flex;gap:26px;align-items:center;justify-content:center}
+.rb-carbon-platforms a{display:flex;gap:8px;align-items:center;text-decoration:none;color:#d3d5d6;font-size:13px;font-weight:550;white-space:nowrap;line-height:1.35;transition:color .22s ease,opacity .22s ease}
+.rb-carbon-platforms a:hover{color:#fff}
+.rb-carbon-platforms a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.rb-carbon-platforms img{filter:brightness(0) invert(1);display:block;width:22px;height:22px;object-fit:contain;flex:none}
+.rb-carbon-platforms a:hover img{opacity:.8}
+@media(max-width:620px){
+ .rb-carbon-bottom{grid-template-columns:auto minmax(0,1fr);column-gap:16px;row-gap:18px}
+ .rb-carbon-bottom>small{grid-column:2;grid-row:1}
+ .rb-carbon-platforms{grid-column:1/-1;grid-row:2;justify-self:center}
+}
+@media(prefers-reduced-motion:reduce){.rb-carbon-platforms a{transition:none}}
+</style>
 </head>
-<body class="interior rango-page">
-  <header class="site-header">
-    <a class="wordmark" href="index.html">SINTARA</a>
-    <nav class="topnav" aria-label="Primary">
-      <a href="studio.html">Studio</a>
-      <a class="active" href="projects.html">Projects</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="rango-hero shell">
-      <p class="eyebrow dark">SINTARA PROJECTS / RANGO B</p>
-      <h1>Technical services for software that needs a clear next step.</h1>
-      <p class="lede dark-lede">Focused web services with defined scope and verifiable results. Evidence includes HTML/CSS, JavaScript/TypeScript, React, Next.js, Vite, Node.js/Express, database integration, Cloudflare deployment and WordPress/Elementor layout fixes.</p>
-
-      <div class="rango-actions">
-        <a class="primary-button" href="mailto:hello@sintara-studios.com?subject=Rango%20B%20request">Describe your problem</a>
-        <a class="secondary-button" href="#services">See services</a>
-      </div>
-    </section>
-
-    <section id="services" class="section shell services-section">
-      <article class="service-row">
-        <div class="service-index">01</div>
-        <div class="service-main">
-          <p class="project-kicker">DIAGNOSIS</p>
-          <h2>Technical Diagnosis</h2>
-          <p>Investigate one technical issue, document evidence and a practical repair plan. Implementation is not included.</p>
-        </div>
-        <div class="service-meta"><strong>USD 59</strong><span>3 days / 1 revision</span></div>
-      </article>
-
-      <article class="service-row">
-        <div class="service-index">02</div>
-        <div class="service-main">
-          <p class="project-kicker">REPAIR</p>
-          <h2>Bugfix Express</h2>
-          <p>Fix and test one reproducible website or web app bug, with a targeted correction and verification.</p>
-        </div>
-        <div class="service-meta"><strong>USD 99</strong><span>3 days / 1 revision</span></div>
-      </article>
-
-      <article class="service-row">
-        <div class="service-index">03</div>
-        <div class="service-main">
-          <p class="project-kicker">RELEASE</p>
-          <h2>Deploy Express</h2>
-          <p>Deploy an existing website or web app to one compatible hosting destination, verify the live URL and agreed functionality.</p>
-        </div>
-        <div class="service-meta"><strong>USD 59</strong><span>3 days / 1 revision</span></div>
-      </article>
-
-      <article class="service-row">
-        <div class="service-index">04</div>
-        <div class="service-main">
-          <p class="project-kicker">RECOVERY</p>
-          <h2>AI App Rescue</h2>
-          <p>Recover one broken workflow in an existing AI-built web app with targeted fixes and functional testing.</p>
-        </div>
-        <div class="service-meta"><strong>USD 249</strong><span>5 days / 1 revision</span></div>
-      </article>
-
-      <article class="service-row">
-        <div class="service-index">05</div>
-        <div class="service-main">
-          <p class="project-kicker">HARDENING</p>
-          <h2>Production Readiness</h2>
-          <p>Review one working web app before launch, make one agreed feasible correction, and document release risks and a GO / conditional GO / NO-GO recommendation.</p>
-        </div>
-        <div class="service-meta"><strong>USD 299</strong><span>5 days / 1 revision</span></div>
-      </article>
-    </section>
-
-    <section class="section shell proof-section">
-      <div class="section-heading">
-        <p class="eyebrow dark">HOW IT WORKS</p>
-        <h2>Evidence before claims.</h2>
-        <p>Published Upwork package prices apply to the agreed scope; delivery starts after complete requirements. Custom work is quoted separately. <a href="https://github.com/SintaraAMV/rango-b-hub">View technical demonstrations and package details.</a></p>
-      </div>
-      <div class="proof-grid">
-        <div><span class="proof-number">01</span><h3>Scope</h3><p>Define the technical state, expected result and what is outside the job.</p></div>
-        <div><span class="proof-number">02</span><h3>Execute</h3><p>Work against a known version, environment and acceptance criteria.</p></div>
-        <div><span class="proof-number">03</span><h3>Verify</h3><p>Completion is based on executed evidence, not on a claim that something should work.</p></div>
-      </div>
-    </section>
-
-    <section class="contact-band">
-      <div class="shell contact-band-inner">
-        <div>
-          <p class="eyebrow">CONTACT</p>
-          <h2>Tell me what is failing.</h2>
-          <p>Include the application, what you expected, what happened and any useful evidence you already have.</p>
-        </div>
-        <a class="light-button" href="mailto:hello@sintara-studios.com?subject=Rango%20B%20request">Start a conversation →</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer shell">
-    <span>© <span id="year"></span> Sintara Studios</span>
-    <a href="projects.html">← Projects</a>
-  </footer>
-  <script src="js/main.js"></script>
-</body>
-</html>
+<body class="rb-page">
+<a class="rb-skip" href="#main">Skip to content</a>
+<header class="site-header rb-header">
+<a class="wordmark" href="https://sintaraamv.github.io/sintara-studios-web/index.html">SINTARA</a>
+<div class="orbit" aria-hidden="true"><img src="assets/rango-b-v8/2a74124290427eea.webp" width="1920" height="1080" alt=""></div><nav class="rb-nav" aria-label="Sintara areas">
+<a href="https://sintaraamv.github.io/sintara-studios-web/studio.html"><span class="mini-symbol mini-sun" aria-hidden="true"></span>Studio</a>
+<a href="https://sintaraamv.github.io/sintara-studios-web/projects.html"><span class="mini-symbol mini-hole" aria-hidden="true"></span>Projects</a>
+</nav>
+</header>
+<main id="main">
+<section class="rb-hero rb-wrap">
+<p class="rb-kicker"><a href="https://sintaraamv.github.io/sintara-studios-web/projects.html">SINTARA PROJECTS</a> / RANGO B</p>
+<div class="rb-hero-content"><h1>Web problems.<br>Clear solutions.</h1><div><p class="rb-intro">From a broken layout to a failed deployment, choose a focused technical service with a defined scope, clear price and a result you can verify.</p><div><a class="go green" href="https://www.upwork.com/freelancers/omarm116" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/b956a663ec4d5cab.svg">View Sintara on Upwork ↗</a></div></div></div>
+</section>
+<section id="services" class="rb-wrap rb-services" aria-label="Services">
+<div class="rb-section-label"><h2>Services</h2><span>Fixed-price packages</span></div>
+<a class="rb-service" href="#diagnosis">
+<div class="rb-service-media" aria-hidden="true"><img src="assets/rango-b-v8/fbdf058a779ed3e6.jpg" alt="" width="1125" height="750"></div>
+<span class="rb-number">01</span>
+<div class="rb-service-copy"><h2>Technical Diagnosis</h2><p>Find out why one technical issue is happening, and what to do next.</p></div>
+<div class="rb-service-meta"><strong>USD 59</strong><span>3 days · 1 revision</span></div>
+<span class="rb-service-arrow" aria-hidden="true">↗</span>
+</a><a class="rb-service" href="#bugfix">
+<div class="rb-service-media" aria-hidden="true"><img src="assets/rango-b-v8/8dc67bfdbbcbb4b8.jpg" alt="" width="1125" height="747"></div>
+<span class="rb-number">02</span>
+<div class="rb-service-copy"><h2>Bugfix Express</h2><p>Correct one reproducible website or web app bug and verify the result.</p></div>
+<div class="rb-service-meta"><strong>USD 99</strong><span>3 days · 1 revision</span></div>
+<span class="rb-service-arrow" aria-hidden="true">↗</span>
+</a><a class="rb-service" href="#deploy">
+<div class="rb-service-media" aria-hidden="true"><img src="assets/rango-b-v8/f93d29b7ecccf1b2.jpg" alt="" width="1125" height="750"></div>
+<span class="rb-number">03</span>
+<div class="rb-service-copy"><h2>Deploy Express</h2><p>Publish an existing website or app to a compatible host and verify it live.</p></div>
+<div class="rb-service-meta"><strong>USD 59</strong><span>3 days · 1 revision</span></div>
+<span class="rb-service-arrow" aria-hidden="true">↗</span>
+</a><a class="rb-service" href="#rescue">
+<div class="rb-service-media" aria-hidden="true"><img src="assets/rango-b-v8/0f359701e545a614.jpg" alt="" width="1125" height="750"></div>
+<span class="rb-number">04</span>
+<div class="rb-service-copy"><h2>AI App Rescue</h2><p>Restore one broken workflow in an existing AI-built web app.</p></div>
+<div class="rb-service-meta"><strong>USD 249</strong><span>5 days · 1 revision</span></div>
+<span class="rb-service-arrow" aria-hidden="true">↗</span>
+</a><a class="rb-service" href="#readiness">
+<div class="rb-service-media" aria-hidden="true"><img src="assets/rango-b-v8/5a2992a4e452b3a2.jpg" alt="" width="1125" height="2000" style="object-position:center 73%"></div>
+<span class="rb-number">05</span>
+<div class="rb-service-copy"><h2>Production Readiness</h2><p>Review a working web app, address one agreed issue and identify release risks.</p></div>
+<div class="rb-service-meta"><strong>USD 299</strong><span>5 days · 1 revision</span></div>
+<span class="rb-service-arrow" aria-hidden="true">↗</span>
+</a>
+</section>
+<section class="rb-evidence rb-wrap" aria-labelledby="evidence-title"><div class="rb-evidence-heading"><h2 id="evidence-title">Evidence before claims.</h2><div><p>See what changed. Check the results.</p>Eight independent demos with test results and implementation notes.<div class="actions"><a class="go ink" href="https://github.com/SintaraAMV/rango-b-hub" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/84c95e1c4474eb67.svg">GitHub ↗</a><a class="go green" href="https://www.upwork.com/freelancers/omarm116" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/b956a663ec4d5cab.svg">Upwork portfolio ↗</a></div></div></div>
+<div id="cases" role="region" aria-label="Technical demos"><button id="prev" class="carousel-arrow" type="button" aria-label="Previous demonstration"></button><button id="next" class="carousel-arrow" type="button" aria-label="Next demonstration"></button><div id="window" aria-label="Drag or swipe to browse demonstrations"><div id="track"><article data-i="1"><button class="shot" aria-label="Inspect WordPress / Elementor Mobile layout"><span><img src="assets/rango-b-v8/9e960034997a185b.png" alt="Before"><em>Before</em></span><span><img src="assets/rango-b-v8/5c5d95fdac02aeec.png" alt="After"><em>After</em></span></button><small>Mobile layout</small><h3>WordPress / Elementor</h3><p>570 px of horizontal overflow removed at a 390 px viewport.</p><div class="actions"><a class="go ink" href="https://github.com/SintaraAMV/rango-b-hub#additional-published-portfolio-evidence" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/84c95e1c4474eb67.svg">GitHub overview ↗</a><a class="go green" href="https://www.upwork.com/services/product/development-it-one-reproducible-web-app-bug-fixed-and-tested-2127190348816384162" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/b956a663ec4d5cab.svg">View service ↗</a></div></article><article data-i="2"><button class="shot" aria-label="Inspect LeadBoard Cloudflare Pages"><span><img src="assets/rango-b-v8/fbbb6705abfb33a2.png" alt="Test report"><em>Test report</em></span><span><img src="assets/rango-b-v8/31e65f21f0e17d5e.png" alt="Deployment"><em>Deployment</em></span></button><small>Cloudflare Pages</small><h3>LeadBoard</h3><p>All 3 browser tests passed in this Vite deployment demo.</p><div class="actions"><a class="go ink" href="https://github.com/SintaraAMV/rango-b-hub#additional-published-portfolio-evidence" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/84c95e1c4474eb67.svg">GitHub overview ↗</a><a class="go green" href="https://www.upwork.com/services/product/development-it-a-node-js-web-app-deployed-and-verified-2127209351609778338" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/b956a663ec4d5cab.svg">View service ↗</a></div></article><article data-i="3"><button class="shot" aria-label="Inspect OrderDesk Read-only data integration"><span><!-- Photo: Kampus Production / Pexels 8636589 (illustrative). https://www.pexels.com/photo/computer-and-laptop-over-white-table-8636589/ --><img src="assets/rango-b-v8/bfb58fc260fe954d.jpg" alt="Illustration" title="Data-analysis workspace · Kampus Production / Pexels"><em>Illustration</em></span><span><img src="assets/rango-b-v8/a6193b430b161034.png" alt="Test report"><em>Test report</em></span></button><small>Read-only data integration</small><h3>OrderDesk</h3><p>4 of 4 CI jobs passed for the local integration demo.</p><div class="actions"><a class="go ink" href="https://github.com/SintaraAMV/rango-b-hub#additional-published-portfolio-evidence" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/84c95e1c4474eb67.svg">GitHub overview ↗</a><a class="go green" href="https://www.upwork.com/services/product/development-it-a-technical-diagnosis-of-one-web-app-issue-2127896764898806477" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/b956a663ec4d5cab.svg">View service ↗</a></div></article><article data-i="4"><button class="shot" aria-label="Inspect Agenda Clara Booking repair"><span><img src="assets/rango-b-v8/7137867afd2bd4fd.png" alt="Before"><em>Before</em></span><span><img src="assets/rango-b-v8/8b27126f5eacc0ab.png" alt="After"><em>After</em></span></button><small>Booking repair</small><h3>Agenda Clara</h3><p>Editing a note now preserves the cancelled booking status.</p><div class="actions"><a class="go ink" href="https://github.com/SintaraAMV/rango-b-bugfix-demo-realistic" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/84c95e1c4474eb67.svg">GitHub ↗</a><a class="go green" href="https://www.upwork.com/services/product/development-it-one-reproducible-web-app-bug-fixed-and-tested-2127190348816384162" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/b956a663ec4d5cab.svg">View service ↗</a></div></article><article data-i="5"><button class="shot" aria-label="Inspect TaskBoard Root cause analysis"><span><img src="assets/rango-b-v8/fbdf058a779ed3e6.jpg" alt="Illustration"><em>Illustration</em></span><span><strong>Trace the note from the form to the database.</strong><em>Investigation</em></span></button><small>Root cause analysis</small><h3>TaskBoard</h3><p>Investigating why a task note fails to persist in SQLite.</p><div class="actions"><a class="go ink" href="https://github.com/SintaraAMV/rango-b-diagnostic-demo-03" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/84c95e1c4474eb67.svg">GitHub ↗</a><a class="go green" href="https://www.upwork.com/services/product/development-it-a-technical-diagnosis-of-one-web-app-issue-2127896764898806477" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/b956a663ec4d5cab.svg">View service ↗</a></div></article><article data-i="6"><button class="shot" aria-label="Inspect LeadBoard Node.js / Express"><span><img src="assets/rango-b-v8/f93d29b7ecccf1b2.jpg" alt="Illustration"><em>Illustration</em></span><span><strong>Check the live lead list and its filters.</strong><em>Demo scope</em></span></button><small>Node.js / Express</small><h3>LeadBoard</h3><p>Deployment checks using synthetic leads and in-memory data.</p><div class="actions"><a class="go ink" href="https://github.com/SintaraAMV/rango-b-deploy-demo" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/84c95e1c4474eb67.svg">GitHub ↗</a><a class="go green" href="https://www.upwork.com/services/product/development-it-a-node-js-web-app-deployed-and-verified-2127209351609778338" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/b956a663ec4d5cab.svg">View service ↗</a></div></article><article data-i="7"><button class="shot" aria-label="Inspect OrderDesk AI app recovery"><span><img src="assets/rango-b-v8/0f359701e545a614.jpg" alt="Illustration"><em>Illustration</em></span><span><strong>Follow one order through the recovered workflow.</strong><em>Demo scope</em></span></button><small>AI app recovery</small><h3>OrderDesk</h3><p>Restoring a broken order workflow in a demo environment.</p><div class="actions"><a class="go ink" href="https://github.com/SintaraAMV/rango-b-ai-rescue-demo" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/84c95e1c4474eb67.svg">GitHub ↗</a><a class="go green" href="https://www.upwork.com/services/product/development-it-a-targeted-recovery-of-your-ai-built-web-app-2128077007904768162" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/b956a663ec4d5cab.svg">View service ↗</a></div></article><article data-i="8"><button class="shot" aria-label="Inspect TeamVault Release review"><span><img src="assets/rango-b-v8/5a2992a4e452b3a2.jpg" alt="Illustration"><em>Illustration</em></span><span><strong>Conditional GO</strong><em>Release verdict</em></span></button><small>Release review</small><h3>TeamVault</h3><p>Access and recovery checks for a private notes application.</p><div class="actions"><a class="go ink" href="https://github.com/SintaraAMV/rango-b-production-ready-demo" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/84c95e1c4474eb67.svg">GitHub ↗</a><a class="go green" href="https://www.upwork.com/services/product/development-it-a-production-readiness-review-and-targeted-fixes-for-your-web-app-2128615957434138786" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/b956a663ec4d5cab.svg">View service ↗</a></div></article></div></div></div></section>
+<section class="rb-trust" aria-labelledby="trust-title"><div class="rb-trust-copy"><p class="rb-kicker">CLIENT CONTROL</p><h2 id="trust-title"><svg class="trust-shield" viewBox="0 0 100 110" preserveAspectRatio="none" aria-hidden="true"><path d="M50 2 L97 19 L92 63 Q87 88 50 108 Q13 88 8 63 L3 19 Z" fill="#06553F"/><path d="M50 10 L88 24 L83 62 Q78 82 50 98 Q22 82 17 62 L12 24 Z" fill="none" stroke="#93C3B0" stroke-width="1.5"/><path d="M26 56 L43 73 L75 36" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your project.<br>Your control.</span></h2><p class="rb-trust-intro">Your live site stays untouched until you approve a change.</p><dl class="rb-trust-list"><div class="trust-entry"><dt><svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 15l3 3 5-5"/></svg>Financial clarity.</dt><dd><strong class="trust-promise">No unapproved additional work.</strong>Price, scope and deliverables are agreed before work begins.</dd></div><div class="trust-entry"><dt><svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 0 1 20 0M5 12a7 7 0 0 1 14 0v2M8 12a4 4 0 0 1 8 0v1c0 3-.3 6-1 8M12 12v3c0 3-.4 5-1.5 7M5 15c0 3-.3 4-.8 5M20 17l-.5 3M8 15c0 2-.2 3-.8 5"/></svg>Restricted access.</dt><dd><strong class="trust-promise">You decide what to share.</strong>Only the access required for the agreed task is requested.</dd></div><div class="trust-entry"><dt><svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M6 8v13M18 16V9a3 3 0 0 0-3-3h-3M12 6l3-3M12 6l3 3"/></svg>Change control.</dt><dd><strong class="trust-promise">Your approval comes first.</strong>Production changes require your authorization.</dd></div><div class="trust-entry"><dt><svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h3M8 13l3 3 5-5"/></svg>Verifiable results.</dt><dd><strong class="trust-promise">Evidence, not just promises.</strong>Review documented results and request one included revision within scope.</dd></div></dl><div class="trust-contract"><svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 6v6c0 5 4 8 9 10 5-2 9-5 9-10V6l-9-4Z"/><path d="m8 12 3 3 5-5"/></svg><div><p>Contracts and payments through Upwork.</p><a class="rb-textlink" href="https://support.upwork.com/hc/en-us/articles/4417282658963-Project-Catalog-contract-workroom">How Upwork Project Catalog works ↗</a></div></div><a class="rb-upwork" href="https://www.upwork.com/freelancers/omarm116"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="" width="24" height="24">Work with Sintara on Upwork<span aria-hidden="true">↗</span></a></div><div id="reel"><button type="button" class="frames" id="trust-slides" aria-label="Pause photographs" aria-pressed="false"><!-- Dan Davison / Pexels, Secure Login Screen with Password Entry: https://www.pexels.com/photo/secure-login-screen-with-password-entry-41507197/ --><img class="on" src="assets/rango-b-v8/554c816728372895.jpg" alt="Masked developer login on a computer screen" aria-hidden="true" draggable="false"><!-- Daniil Komov / Pexels, Programming Code Editors on Computer Screen: https://www.pexels.com/photo/programming-code-editors-on-computer-screen-34803968/ --><img class="" src="assets/rango-b-v8/68013c47f85021cd.jpg" alt="Software version history and source code on a monitor" aria-hidden="true" draggable="false"><!-- Christina Morillo / Pexels, Software Engineer Standing Beside Server Racks: https://www.pexels.com/photo/software-engineer-standing-beside-server-racks-1181354/ --><img class="" src="assets/rango-b-v8/d870160866b75798.jpg" alt="Engineer monitoring data servers with a laptop" aria-hidden="true" draggable="false"><!-- Atlantic Ambience / Pexels, Close-Up Shot of a Laptop Computer: https://www.pexels.com/photo/close-up-shot-of-a-laptop-computer-12969403/ --><img class="" src="assets/rango-b-v8/372ee8c3c15d4a74.jpg" alt="Web analytics dashboard illustrating measurable results" aria-hidden="true" draggable="false"></button><p class="photo-note">Illustrative photographs</p></div></section>
+</main><main id="diagnosis" class="rb-wrap rb-detail" hidden="hidden">
+<a class="rb-back" href="#services">← All services</a>
+<section class="rb-detail-hero"><div><p class="rb-kicker">RANGO B / SERVICE 01</p><h1>Technical Diagnosis</h1><p class="rb-intro">When something fails and the cause is unclear, start with evidence instead of guesswork.</p><div class="rb-detail-price"><strong>USD 59</strong><span>3 days · 1 revision included</span></div><a class="rb-upwork" href="https://www.upwork.com/services/product/development-it-a-technical-diagnosis-of-one-web-app-issue-2127896764898806477"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="" width="24" height="24">View package on Upwork<span aria-hidden="true">↗</span></a></div><div class="rb-detail-photo"><img src="assets/rango-b-v8/fbdf058a779ed3e6.jpg" alt="" width="1125" height="750"><span>Illustrative photograph</span></div></section>
+<section class="rb-detail-content"><div><h2>When this is a good fit</h2><ul><li>A reproducible error, unexpected behavior or a failing integration.</li><li>An issue involving website code, app logic, configuration, logs or data.</li></ul></div><div><h2>What you receive</h2><ul><li>Findings supported by the available evidence.</li><li>A likely or confirmed root cause, with limitations noted.</li><li>A prioritized repair plan and suggested verification steps.</li></ul></div><div><h2>What is outside the package</h2><p>Implementation, broad audits and guarantees that a cause can be confirmed without sufficient access.</p></div><div><h2>What we need from you</h2><p>A description of the issue, expected behavior, reproduction steps, relevant code or logs and permission to inspect the affected environment. Delivery starts after complete requirements.</p></div><div><h2>How we verify completion</h2><p>A written diagnosis and actionable next steps, with evidence and any remaining uncertainty.</p></div></section>
+<section class="rb-detail-bottom"><div><h2>Defined scope. Reviewable results.</h2><p>One included revision within the agreed package. If your project needs more, discuss a separate quote on Upwork before ordering.</p><a class="rb-textlink" href="https://github.com/SintaraAMV/rango-b-hub">Technical demonstrations on GitHub ↗</a></div><a class="rb-upwork" href="https://www.upwork.com/services/product/development-it-a-technical-diagnosis-of-one-web-app-issue-2127896764898806477"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="" width="24" height="24">View package on Upwork<span aria-hidden="true">↗</span></a></section></main><main id="bugfix" class="rb-wrap rb-detail" hidden="hidden">
+<a class="rb-back" href="#services">← All services</a>
+<section class="rb-detail-hero"><div><p class="rb-kicker">RANGO B / SERVICE 02</p><h1>Bugfix Express</h1><p class="rb-intro">A specific problem deserves a specific fix: reproduce it, correct it and test the behavior that matters.</p><div class="rb-detail-price"><strong>USD 99</strong><span>3 days · 1 revision included</span></div><a class="rb-upwork" href="https://www.upwork.com/services/product/development-it-one-reproducible-web-app-bug-fixed-and-tested-2127190348816384162"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="" width="24" height="24">View package on Upwork<span aria-hidden="true">↗</span></a></div><div class="rb-detail-photo"><img src="assets/rango-b-v8/8dc67bfdbbcbb4b8.jpg" alt="" width="1125" height="747"><span>Illustrative photograph</span></div></section>
+<section class="rb-detail-content"><div><h2>When this is a good fit</h2><ul><li>HTML/CSS layout, responsive behavior, JavaScript/TypeScript and React/Next.js issues.</li><li>WordPress / Elementor Free layout fixes; Node.js/Express, REST API or database integration issues within scope.</li></ul></div><div><h2>What you receive</h2><ul><li>A targeted code or configuration correction for one agreed issue.</li><li>Verification of the reported behavior after the change.</li><li>A concise explanation of what changed and the test result.</li></ul></div><div><h2>What is outside the package</h2><p>Full redesigns, unrelated bugs, major architecture changes, malware removal or physical iPhone testing.</p></div><div><h2>What we need from you</h2><p>Reproduction steps, expected result, relevant source files, and appropriate access to a safe working environment. Delivery starts after complete requirements.</p></div><div><h2>How we verify completion</h2><p>The agreed reproducible issue is corrected and the targeted checks documented.</p></div></section>
+<section class="rb-detail-bottom"><div><h2>Defined scope. Reviewable results.</h2><p>One included revision within the agreed package. If your project needs more, discuss a separate quote on Upwork before ordering.</p><a class="rb-textlink" href="https://github.com/SintaraAMV/rango-b-hub">Technical demonstrations on GitHub ↗</a></div><a class="rb-upwork" href="https://www.upwork.com/services/product/development-it-one-reproducible-web-app-bug-fixed-and-tested-2127190348816384162"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="" width="24" height="24">View package on Upwork<span aria-hidden="true">↗</span></a></section></main><main id="deploy" class="rb-wrap rb-detail" hidden="hidden">
+<a class="rb-back" href="#services">← All services</a>
+<section class="rb-detail-hero"><div><p class="rb-kicker">RANGO B / SERVICE 03</p><h1>Deploy Express</h1><p class="rb-intro">Move an existing build from local development to a working, accessible live deployment.</p><div class="rb-detail-price"><strong>USD 59</strong><span>3 days · 1 revision included</span></div><a class="rb-upwork" href="https://www.upwork.com/services/product/development-it-a-node-js-web-app-deployed-and-verified-2127209351609778338"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="" width="24" height="24">View package on Upwork<span aria-hidden="true">↗</span></a></div><div class="rb-detail-photo"><img src="assets/rango-b-v8/f93d29b7ecccf1b2.jpg" alt="" width="1125" height="750"><span>Illustrative photograph</span></div></section>
+<section class="rb-detail-content"><div><h2>When this is a good fit</h2><ul><li>Static HTML/CSS/JavaScript, React/Vite builds and compatible Node.js/Express applications.</li><li>Cloudflare Pages, Workers Static Assets and GitHub-based deployment workflows where suitable.</li></ul></div><div><h2>What you receive</h2><ul><li>One deployment to an agreed compatible hosting destination.</li><li>A live URL and verification of the agreed functionality.</li><li>A short handoff explaining the deployment and configuration.</li></ul></div><div><h2>What is outside the package</h2><p>New app development, hosting fees, complex infrastructure, ongoing maintenance or unsupported hosting. Vercel and Hostinger require separate evaluation.</p></div><div><h2>What we need from you</h2><p>A working source project, build instructions, approved hosting access and any necessary configuration supplied securely. Delivery starts after complete requirements.</p></div><div><h2>How we verify completion</h2><p>The agreed live URL opens and the specified functionality is verified.</p></div></section>
+<section class="rb-detail-bottom"><div><h2>Defined scope. Reviewable results.</h2><p>One included revision within the agreed package. If your project needs more, discuss a separate quote on Upwork before ordering.</p><a class="rb-textlink" href="https://github.com/SintaraAMV/rango-b-hub">Technical demonstrations on GitHub ↗</a></div><a class="rb-upwork" href="https://www.upwork.com/services/product/development-it-a-node-js-web-app-deployed-and-verified-2127209351609778338"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="" width="24" height="24">View package on Upwork<span aria-hidden="true">↗</span></a></section></main><main id="rescue" class="rb-wrap rb-detail" hidden="hidden">
+<a class="rb-back" href="#services">← All services</a>
+<section class="rb-detail-hero"><div><p class="rb-kicker">RANGO B / SERVICE 04</p><h1>AI App Rescue</h1><p class="rb-intro">If an AI-built app looks complete but a key flow fails, recover that flow without promising an entire rebuild.</p><div class="rb-detail-price"><strong>USD 249</strong><span>5 days · 1 revision included</span></div><a class="rb-upwork" href="https://www.upwork.com/services/product/development-it-a-targeted-recovery-of-your-ai-built-web-app-2128077007904768162"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="" width="24" height="24">View package on Upwork<span aria-hidden="true">↗</span></a></div><div class="rb-detail-photo"><img src="assets/rango-b-v8/0f359701e545a614.jpg" alt="" width="1125" height="750"><span>Illustrative photograph</span></div></section>
+<section class="rb-detail-content"><div><h2>When this is a good fit</h2><ul><li>An existing app with one broken, identifiable user workflow.</li><li>Frontend, API or data-integration defects within a supported stack and defined scope.</li></ul></div><div><h2>What you receive</h2><ul><li>Investigation of the failing workflow and targeted corrections.</li><li>Functional checks of the agreed recovered workflow.</li><li>A summary of the changes and known remaining limitations.</li></ul></div><div><h2>What is outside the package</h2><p>Complete rewrites, multiple unrelated workflows, broad security audits or a guarantee of full production readiness.</p></div><div><h2>What we need from you</h2><p>Source code, a reproducible failing workflow, expected behavior and appropriate access to the relevant environment. Delivery starts after complete requirements.</p></div><div><h2>How we verify completion</h2><p>The agreed workflow is restored and tested against the defined expected behavior.</p></div></section>
+<section class="rb-detail-bottom"><div><h2>Defined scope. Reviewable results.</h2><p>One included revision within the agreed package. If your project needs more, discuss a separate quote on Upwork before ordering.</p><a class="rb-textlink" href="https://github.com/SintaraAMV/rango-b-hub">Technical demonstrations on GitHub ↗</a></div><a class="rb-upwork" href="https://www.upwork.com/services/product/development-it-a-targeted-recovery-of-your-ai-built-web-app-2128077007904768162"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="" width="24" height="24">View package on Upwork<span aria-hidden="true">↗</span></a></section></main><main id="readiness" class="rb-wrap rb-detail" hidden="hidden">
+<a class="rb-back" href="#services">← All services</a>
+<section class="rb-detail-hero"><div><p class="rb-kicker">RANGO B / SERVICE 05</p><h1>Production Readiness</h1><p class="rb-intro">Before launch, understand what works, what still needs attention and whether the agreed scope is ready to release.</p><div class="rb-detail-price"><strong>USD 299</strong><span>5 days · 1 revision included</span></div><a class="rb-upwork" href="https://www.upwork.com/services/product/development-it-a-production-readiness-review-and-targeted-fixes-for-your-web-app-2128615957434138786"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="" width="24" height="24">View package on Upwork<span aria-hidden="true">↗</span></a></div><div class="rb-detail-photo"><img src="assets/rango-b-v8/5a2992a4e452b3a2.jpg" alt="" width="1125" height="2000" style="object-position:center 73%"><span>Illustrative photograph</span></div></section>
+<section class="rb-detail-content"><div><h2>When this is a good fit</h2><ul><li>An already working web application approaching release.</li><li>A bounded review of functional behavior, release configuration and identifiable risks.</li></ul></div><div><h2>What you receive</h2><ul><li>A review of agreed functionality and relevant release risks.</li><li>One agreed feasible correction and targeted verification.</li><li>A report with GO, CONDITIONAL GO or NO-GO guidance for the reviewed scope.</li></ul></div><div><h2>What is outside the package</h2><p>Comprehensive security, privacy or performance audits, penetration testing, compliance certification or unlimited corrections.</p></div><div><h2>What we need from you</h2><p>A working version of the app, release expectations, agreed review scope and access to the relevant environment. Delivery starts after complete requirements.</p></div><div><h2>How we verify completion</h2><p>A documented review, agreed correction and evidence-based release recommendation within the scoped checks.</p></div></section>
+<section class="rb-detail-bottom"><div><h2>Defined scope. Reviewable results.</h2><p>One included revision within the agreed package. If your project needs more, discuss a separate quote on Upwork before ordering.</p><a class="rb-textlink" href="https://github.com/SintaraAMV/rango-b-hub">Technical demonstrations on GitHub ↗</a></div><a class="rb-upwork" href="https://www.upwork.com/services/product/development-it-a-production-readiness-review-and-targeted-fixes-for-your-web-app-2128615957434138786"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="" width="24" height="24">View package on Upwork<span aria-hidden="true">↗</span></a></section></main><footer class="rb-carbon" id="site-footer">
+<div class="rb-wrap rb-carbon-inner">
+<div class="rb-carbon-top">
+<div class="rb-carbon-message">
+<p class="rb-carbon-brand">SINTARA <span>PROJECTS</span></p>
+<h2>Let’s get your<br>software working.</h2>
+<p>Tell us what is failing. We’ll clarify the scope and the next step before you order.</p>
+<a class="rb-upwork" href="https://www.upwork.com/freelancers/omarm116"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="" width="24" height="24">Contact on Upwork<span aria-hidden="true">↗</span></a>
+</div>
+<nav class="rb-carbon-links" aria-label="Services and links">
+<div><h3>Services</h3><a href="#diagnosis">Technical Diagnosis</a><a href="#bugfix">Bugfix Express</a><a href="#deploy">Deploy Express</a><a href="#rescue">AI App Rescue</a><a href="#readiness">Production Readiness</a></div>
+<div><h3>Sintara</h3><a href="https://sintaraamv.github.io/sintara-studios-web/projects.html">Projects</a><a href="https://github.com/SintaraAMV/rango-b-hub">GitHub ↗</a><a href="https://www.upwork.com/freelancers/omarm116">Upwork ↗</a></div>
+</nav>
+</div>
+<div class="rb-carbon-bottom"><a class="wordmark" href="https://sintaraamv.github.io/sintara-studios-web/">SINTARA</a><div class="rb-carbon-platforms" role="group" aria-label="Sintara profiles"><a href="https://github.com/SintaraAMV/rango-b-hub" target="_blank" rel="noopener"><img src="assets/rango-b-v8/84c95e1c4474eb67.svg" alt="">GitHub ↗</a><a href="https://www.upwork.com/freelancers/omarm116" target="_blank" rel="noopener"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="">Upwork ↗</a></div><small>© <span id="year">2026</span> Sintara Studios</small></div>
+</div>
+</footer><script>
+const pages=['diagnosis','bugfix','deploy','rescue','readiness'];
+const main=document.getElementById('main');
+function route() {
+const target=location.hash.slice(1);
+const selected=pages.includes(target)?target:'main';
+for(const id of ['main',...pages]) document.getElementById(id).hidden=id!==selected;
+if (selected!=='main') {window.scrollTo(0,0);}
+else if(target==='services') {document.getElementById('services').scrollIntoView();}
+else {window.scrollTo(0,0);}
+document.querySelector('.rb-skip').href='#'+selected;
+}
+window.addEventListener('hashchange',route);route();
+document.querySelectorAll('#year').forEach(e=>e.textContent=new Date().getFullYear());
+</script><dialog id="zoom"><form method="dialog"><button>Close ×</button></form><h3></h3><div></div></dialog><script>(()=>{
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)], reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const t=$('#track'), viewport=$('#window'), zoom=$('#zoom'), cases=$('#cases');
+let offset=0,step=0,drag=null,raf=0,blockUntil=0,animationKind='';
+function moving(on){cases.classList.toggle('is-moving',on)}
+function stopMotion(){
+ if(raf)cancelAnimationFrame(raf);
+ raf=0;animationKind='';moving(Boolean(drag?.active));
+}
+function render(){
+ if(!step)return;
+ t.style.transform='translate3d('+(-offset)+'px,0,0)';
+ const width=viewport.clientWidth;
+ [...t.children].forEach((a,i)=>{
+  const x=i*step-offset, visible=x<width-1&&x+ a.offsetWidth>1;
+  a.inert=!visible || (x>width-36 || x+a.offsetWidth<36);
+ });
+}
+function advance(delta){
+ if(!step||!Number.isFinite(delta))return;
+ // One cycle is equivalent to no movement. Recycle only cards outside the viewport.
+ offset+=delta%(step*t.children.length);
+ while(offset>=step-0.0001){offset=Math.max(0,offset-step);t.append(t.firstElementChild)}
+ while(offset<0){offset+=step;t.prepend(t.lastElementChild)}
+ render();
+}
+function measure(){
+ const a=t.children;
+ if(a.length<2||!viewport.clientWidth)return;
+ const previous=step;
+ const next=a[1].getBoundingClientRect().left-a[0].getBoundingClientRect().left;
+ if(next<=0)return;
+ step=next;
+ offset=previous?offset*step/previous:0;
+ render();
+}
+function glide(v){
+ stopMotion();
+ if(reduced||!step||Math.abs(v)<.05)return;
+ v=Math.max(-3.2,Math.min(3.2,v));
+ animationKind='inertia';moving(true);
+ let last=performance.now(), start=last;
+ function tick(now){
+  const dt=Math.min(now-last,40);last=now;
+  // Exponential friction: motion slows continuously without snapping.
+  const decay=Math.exp(-dt/180);
+  advance(v*180*(1-decay));v*=decay;
+  if(Math.abs(v)>.025&&now-start<1800&&viewport.clientWidth)raf=requestAnimationFrame(tick);
+  else stopMotion();
+ }
+ raf=requestAnimationFrame(tick);
+}
+function move(n){
+ if(!step)return;
+ stopMotion();
+ const distance=n>0?step-offset:(offset>0.001?-offset:-step);
+ if(reduced){advance(distance);return}
+ animationKind='arrow';moving(true);
+ const beginning=performance.now(),duration=360;
+ let applied=0;
+ function tick(now){
+  const f=Math.min((now-beginning)/duration,1),ease=1-Math.pow(1-f,3);
+  const target=distance*ease;advance(target-applied);applied=target;
+  if(f<1&&viewport.clientWidth)raf=requestAnimationFrame(tick);
+  else stopMotion();
+ }
+ raf=requestAnimationFrame(tick);
+}
+$('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1);
+cases.addEventListener('keydown',e=>{
+ if(!['ArrowLeft','ArrowRight'].includes(e.key)||e.altKey||e.ctrlKey||e.metaKey)return;
+ e.preventDefault();
+ const arrow=$(e.key==='ArrowLeft'?'#prev':'#next');
+ arrow.focus({preventScroll:true});arrow.click();
+});
+viewport.addEventListener('dragstart',e=>e.preventDefault());
+viewport.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ blockUntil=0;stopMotion();
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,active:false,history:[[performance.now(),e.clientX]]};
+});
+window.addEventListener('pointermove',e=>{
+ if(!drag||e.pointerId!==drag.id)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(!drag.active){
+  if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){drag=null;return}
+  if(Math.abs(dx)<7||Math.abs(dx)<=Math.abs(dy))return;
+  drag.active=true;moving(true);cases.classList.add('is-dragging');
+  try{viewport.setPointerCapture(e.pointerId)}catch{}
+ }
+ if(e.cancelable)e.preventDefault();
+ const now=performance.now();
+ advance(drag.lastX-e.clientX);drag.lastX=e.clientX;
+ drag.history.push([now,e.clientX]);
+ while(drag.history.length>2&&drag.history[0][0]<now-115)drag.history.shift();
+},{passive:false});
+function endDrag(e,cancel=false){
+ if(!drag||e.pointerId!==drag.id)return;
+ const d=drag;drag=null;
+ cases.classList.remove('is-dragging');
+ if(d.active){
+  // A real drag must never activate the image zoom or an external link.
+  blockUntil=performance.now()+400;
+  if(viewport.hasPointerCapture(e.pointerId))viewport.releasePointerCapture(e.pointerId);
+  const now=performance.now(),first=d.history[0],last=d.history.at(-1);
+  const velocity=!cancel&&now-last[0]<100?(first[1]-last[1])/Math.max(16,now-first[0]):0;
+  if(!cancel)glide(velocity);else stopMotion();
+ }else stopMotion();
+}
+window.addEventListener('pointerup',e=>endDrag(e));
+window.addEventListener('pointercancel',e=>endDrag(e,true));
+viewport.addEventListener('lostpointercapture',e=>endDrag(e,true));
+viewport.addEventListener('click',e=>{
+ if(performance.now()<blockUntil){e.stopImmediatePropagation();e.preventDefault()}
+},true);
+window.addEventListener('blur',()=>{
+ if(drag){drag=null;cases.classList.remove('is-dragging')}
+ stopMotion()
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMotion()});
+new ResizeObserver(measure).observe(viewport);measure();
+all('.shot').forEach(b=>b.onclick=()=>{
+ const a=b.closest('article');
+ $('#zoom h3').textContent=a.querySelector('h3').textContent+' · '+a.querySelector('small').textContent;
+ const box=$('#zoom>div');box.replaceChildren();
+ b.querySelectorAll('span').forEach(s=>{
+ const f=document.createElement('figure'),cap=document.createElement('figcaption');
+ cap.textContent=s.querySelector('em').textContent;
+ f.append(cap,s.firstElementChild.cloneNode(true));box.append(f)
+ });
+ zoom.showModal()
+});
+// Illustrative photography: an automatic, in-view crossfade with no visible navigation row.
+// The image itself is a keyboard-accessible play/pause control.
+const reel=$('#reel'), photoButton=$('#trust-slides'), photos=all('#trust-slides img');
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+let photoIndex=0, photoTimer=null, inView=false, photoPaused=motionPreference.matches;
+function showPhoto(){
+ if(zoom.open||document.hidden)return;
+ photoIndex=(photoIndex+1)%photos.length;
+ photos.forEach((im,j)=>im.classList.toggle('on',j===photoIndex));
+}
+function syncPhotos(){
+ clearInterval(photoTimer); photoTimer=null;
+ const action=photoPaused?'Play photographs':'Pause photographs';
+ photoButton.setAttribute('aria-label',action);
+ photoButton.setAttribute('aria-pressed',String(photoPaused));
+ photoButton.title=action;
+ if(inView&&!photoPaused&&!document.hidden)photoTimer=setInterval(showPhoto,1800);
+}
+photoButton.addEventListener('click',()=>{photoPaused=!photoPaused;syncPhotos()});
+motionPreference.addEventListener('change',e=>{photoPaused=e.matches;syncPhotos()});
+document.addEventListener('visibilitychange',syncPhotos);
+new IntersectionObserver(([entry])=>{
+ inView=entry.isIntersecting&&entry.intersectionRatio>=.25;syncPhotos();
+},{threshold:[0,.25]}).observe(reel);
+syncPhotos();
+})();
+</script></body></html>
