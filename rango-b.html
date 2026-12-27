@@ -1085,19 +1085,786 @@ article:is(:hover,:focus-within) .shot span:last-child{opacity:1}
 }
 @media (prefers-reduced-motion:reduce) { html {scroll-behavior:auto} }
 </style>
-</head>
+<style>.s10-icon{flex:none;width:1.25em;height:1.25em;vertical-align:middle}
+.s10-row .rb-service-copy{position:static}
+.s10-name{text-decoration:none;color:inherit}
+.s10-name:after{content:"";position:absolute;inset:0;z-index:1}
+.rb-service.s10-row .rb-service-arrow{position:relative;z-index:2;color:white;width:44px;height:44px;text-decoration:none;place-items:center;align-self:center}
+.s10-row .rb-service-arrow:focus-visible,.s10-name:focus-visible::after{outline:3px solid #13916a;outline-offset:-3px}
+.s10-hint{display:inline-flex;align-items:center;color:#11674c;font-size:13px;margin-top:8px;letter-spacing:-.005em;font-weight:600;gap:3px;line-height:1.3}
+.s10-hint .s10-icon{width:14px}
+.s10-row:hover .s10-hint{text-decoration:underline;text-underline-offset:4px}
+.s10-detail{--accent:#076047;--line:#d6dcd9;--secondary:#41494a;padding-top:0}
+.s10-detail p,.s10-detail h2,.s10-detail h3,.s10-detail dl,.s10-detail dd,.s10-detail ul{margin:0}
+.s10-detail h2{font-size:clamp(25px,2.16vw,34px);line-height:1.13;font-weight:570;letter-spacing:-.04em}
+.s10-breadcrumb{display:flex;align-items:center;justify-content:space-between;padding:20px 0;font-size:13px;color:#47504d}
+.s10-breadcrumb .rb-back{display:inline;margin:0;font-size:14px;text-decoration:none}
+.s10-breadcrumb .rb-back:hover{text-decoration:underline}
+.s10-breadcrumb>span{font-weight:590;text-transform:uppercase;font-size:11px;letter-spacing:.13em}
+.s10-lead,.s10-delivery{display:grid;grid-template-columns:1.03fr 1fr;gap:clamp(30px,5vw,82px);align-items:center}
+.s10-lead{padding:clamp(8px,1.05vw,20px) 0 clamp(30px,3.2vw,58px)}
+.s10-label{text-transform:uppercase;font-size:11px;line-height:1.4;letter-spacing:.135em;font-weight:675;color:var(--accent)}
+.s10-detail .s10-offer h1{font-size:clamp(36px,4.12vw,65px);line-height:1.04;font-weight:550;letter-spacing:-.06em;margin:14px 0 18px;text-wrap:balance}
+.s10-summary{font-size:clamp(17px,1.37vw,21px);letter-spacing:-.012em;line-height:1.5;color:#353d3b;max-width:52ch;text-wrap:pretty}
+.s10-value{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;margin:25px 0 17px}
+.s10-value strong{font-size:clamp(27px,2.45vw,39px);font-weight:625;letter-spacing:-.04em;line-height:1.2;margin-right:4px}
+.s10-value span{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#434947;white-space:nowrap;font-weight:500}
+.s10-value .s10-icon{width:16px;height:16px}
+.s10-safe{color:#075a43;display:inline-flex;gap:8px;align-items:flex-start;font-weight:590;font-size:clamp(14px,1.02vw,16px);text-decoration:none;line-height:1.45}
+.s10-safe:hover span{text-decoration:underline;text-underline-offset:3px}
+.s10-safe .s10-icon{margin-top:1px;width:19px;height:19px}
+.s10-order{margin-top:20px}
+.s10-detail .s10-contract{color:#515854;font-size:13px;margin-top:8px}
+.s10-demo{background:radial-gradient(ellipse at 96% -20%,#244238 0,transparent 51%),#12181b;color:white;padding:clamp(22px,2.3vw,38px);min-width:0;box-shadow:0 10px 27px #1127210c}
+.s10-demo-head{display:flex;align-items:center;gap:9px;color:#f7f9f8}
+.s10-demo-head .s10-icon{width:23px;height:23px;color:#88dfb4}
+.s10-demo-head b{font-size:16px;letter-spacing:-.02em;font-weight:600}
+.s10-demo-head span{margin-left:auto;text-transform:uppercase;letter-spacing:.14em;color:#bee1d1;font-size:10px;font-weight:610}
+.s10-demo h2{color:white;font-size:clamp(22px,1.97vw,30px);font-weight:540;letter-spacing:-.032em;line-height:1.18;margin:21px 0 18px;text-wrap:pretty}
+.s10-switch{display:flex;align-items:stretch;gap:clamp(14px,2.2vw,34px);border-bottom:1px solid #ffffff35}
+.s10-switch button{border:0;background:none;font-size:14px;font-weight:550;margin:0 0 -1px;padding:9px 0;color:#c0c8ca;cursor:pointer;border-bottom:2px solid transparent}
+.s10-switch button:hover{color:white}
+.s10-switch button[aria-pressed=true]{color:#99efc7;border-color:#84e3b6}
+.s10-detail :is(button,a,summary):focus-visible,.s10-safeguards:focus-visible{outline:2px solid #289569;outline-offset:4px}
+.s10-demo :is(button,a):focus-visible{outline-color:#99efc7}
+.s10-readout{display:grid}
+.s10-state,.s10-state[hidden]{display:block;grid-area:1/1;padding-top:12px}
+.s10-state[hidden]{visibility:hidden}
+.s10-state dl{padding:3px 0 11px}
+.s10-state dl>div{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:clamp(13px,1.04vw,16px);padding:7px 0;line-height:1.35}
+.s10-state dl>div+div{border-top:1px solid #ffffff16}
+.s10-state dt{color:#e2e7e7}
+.s10-state dd{display:flex;gap:7px;align-items:center;text-align:right;font-weight:605}
+.s10-state dd .s10-icon{width:16px;height:16px}
+.s10-good{color:#9fe9c5}.s10-bad{color:#ffb3a0}.s10-neutral{color:#fff}.s10-warn{color:#ffcf82}
+.s10-state p{font-size:clamp(14px,1.08vw,16px);line-height:1.52;color:#d3d9d8;text-wrap:pretty}
+.s10-source{display:inline-flex;align-items:center;gap:8px;color:#fff;margin-top:19px;font-size:13px;text-decoration:none;font-weight:570}
+.s10-source:hover{text-decoration:underline;text-underline-offset:4px}
+.s10-source img{width:17px;height:17px;filter:brightness(0) invert(1)}
+.s10-safeguards{padding:clamp(23px,2.6vw,40px);background:#eff6f2;color:#15231f;border-top:2px solid #106648;scroll-margin-top:18px}
+.s10-safety-title{display:flex;align-items:center;gap:14px}
+.s10-safety-title>.s10-icon{width:45px;height:45px;color:#115c42;stroke-width:1.4}
+.s10-safety-title h2{margin-top:5px;font-size:clamp(23px,1.95vw,32px)}
+.s10-policies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:25px}
+.s10-policies>div{padding-right:clamp(14px,2vw,32px)}
+.s10-policies>div+div{border-left:1px solid #b7cdc1;padding-left:clamp(14px,2vw,32px)}
+.s10-policies>div:last-child{padding-right:0}
+.s10-policies h3{font-size:clamp(16px,1.3vw,21px);line-height:1.22;font-weight:630;letter-spacing:-.024em}
+.s10-policies p{margin-top:7px;font-size:clamp(14px,1.06vw,16px);color:#394943;line-height:1.52}
+.s10-delivery{padding:clamp(35px,4.2vw,68px) 0;align-items:start}
+.s10-items ul{padding:0;margin-top:22px;list-style:none}
+.s10-items li{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:#282e30;line-height:1.55;margin-bottom:10px}
+.s10-items li svg{margin-top:3px;color:var(--accent)}
+.s10-items .s10-time{font-size:14px;color:#535c59;line-height:1.6;margin-top:17px}
+.s10-faq{margin-top:26px;border-top:1px solid var(--line)}
+.s10-faq details{border-bottom:1px solid var(--line)}
+.s10-faq summary{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:clamp(16px,1.16vw,19px);font-weight:570;line-height:1.35;cursor:pointer;padding:16px 0;letter-spacing:-.016em;list-style:none}
+.s10-faq summary::-webkit-details-marker{display:none}
+.s10-faq details[open] svg{transform:rotate(45deg)}
+.s10-faq details[open] summary,.s10-faq summary:hover{color:var(--accent)}
+.s10-faq details>div{padding:0 0 17px;line-height:1.65}
+.s10-faq ul{margin:0;padding-left:20px;list-style:disc}
+.s10-faq li,.s10-faq p{font-size:15px;display:list-item;list-style:inherit;color:#38403d}
+.s10-faq p{display:block}
+.s10-case{border:1px solid #d6dcd9;padding:clamp(22px,2.4vw,40px)}
+.s10-case .s10-label{display:flex;align-items:center;gap:8px;font-size:10px}
+.s10-case .s10-label svg{width:20px;height:20px}
+.s10-case h2{font-size:clamp(24px,2vw,32px);margin:17px 0 12px}
+.s10-case p:not(.s10-label){font-size:16px;color:#3a4240;line-height:1.55}
+.s10-case a{display:inline-block;font-size:14px;font-weight:600;text-underline-offset:4px;text-decoration-color:#799187}
+.s10-note{display:grid;grid-template-columns:auto 1fr;gap:13px 17px;padding:19px;background:#f2f5f4;font-size:14px;line-height:1.55;margin:22px 0}
+.s10-note b{color:var(--accent);font-weight:610}
+.s10-images{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:22px 0;align-items:start}
+.s10-enlarge{border:1px solid #d9dede;background:white;color:var(--rb-ink);padding:0}
+.s10-enlarge img{width:100%;aspect-ratio:1.5;object-fit:contain;display:block;background:#f1f3f3}
+.s10-enlarge span{display:flex;justify-content:space-between;gap:6px;align-items:center;font-size:13px;padding:8px;font-weight:550}
+.s10-enlarge:hover{border-color:var(--accent)}
+.s10-end{border-top:1px solid #222;padding:32px 0 42px;display:flex;gap:15px;align-items:center;justify-content:space-between}
+.s10-end p{margin-top:7px;color:#46504e;font-size:15px}
+.rb-service.s10-row:hover .rb-service-arrow{background:#14a800;color:#081704}
+.rb-service.s10-row .rb-service-arrow:is(:hover,:focus-visible){background:#5ce600;color:#071304}
+.s10-detail .s10-demo button{font-family:inherit}
+.s10-detail .rb-upwork:hover{background:#045b21}
+.s10-enlarge{cursor:zoom-in}
+.s10-detail .s10-offer,.s10-detail .s10-case,.s10-detail .s10-items,.s10-enlarge{min-width:0}
+.s10-detail .s10-offer h1{overflow-wrap:anywhere}
+.s10-demo .s10-switch button{min-height:42px}
+@media(max-width:1000px){
+ .s10-lead,.s10-delivery{gap:27px}
+ .s10-value{gap:10px 14px}
+ .s10-detail .s10-demo{padding:21px}
+ .s10-value strong{margin-right:0}
+ .s10-demo-head span{letter-spacing:.09em}
+}
+@media(max-width:900px){
+ .rb-service.s10-row:hover .rb-service-meta,.rb-service.s10-row:hover .rb-service-meta span{color:#191d1c;text-shadow:none}
+ .rb-service.s10-row .rb-service-copy{max-width:none}
+ 
+ .rb-service.s10-row:hover::before{background:linear-gradient(90deg,#fff 60%,#ffffffc9)}
+}
+@media(max-width:850px){
+ .s10-lead,.s10-delivery{grid-template-columns:minmax(0,1fr);gap:26px}
+ .s10-detail .s10-offer h1{font-size:clamp(34px,6vw,48px);margin:10px 0 14px}
+ .s10-summary{max-width:60ch}
+ .s10-value{margin:19px 0 14px}
+ .s10-policies{grid-template-columns:1fr;margin-top:21px}
+ .s10-policies>div{padding:0}
+ .s10-policies>div+div{border:0;border-top:1px solid #c1d4c9;padding:15px 0 0;margin-top:15px}
+ .s10-policies p{margin-top:5px;font-size:15px}
+ .s10-policies h3{font-size:18px}
+ .s10-demo h2{margin:16px 0 10px}
+ .s10-demo .s10-state dl>div,.s10-state p{font-size:15px}
+ .s10-switch{gap:26px}
+ .s10-case{padding:24px}
+}
+@media(max-width:680px){
+ .s10-end{flex-direction:column;gap:20px;align-items:stretch;padding:26px 0 33px}
+ .s10-end p{font-size:14px}
+ .s10-safe{font-size:15px}
+ .s10-safety-title{align-items:flex-start;gap:10px}
+ .s10-safety-title>.s10-icon{width:33px;height:33px}
+ .s10-safety-title h2{font-size:22px}
+ .s10-breadcrumb{padding:14px 0}
+ .s10-order{margin-top:14px}
+ .s10-note{padding:15px;gap:10px 13px}
+}
+@media(max-width:540px){
+ .s10-lead{gap:19px;padding:6px 0 20px}
+ .s10-breadcrumb>span{font-size:10px}
+ .s10-detail .s10-offer h1{font-size:clamp(30px,8.6vw,43px);margin:9px 0 11px;letter-spacing:-.047em}
+ .s10-summary{font-size:16px;line-height:1.45}
+ .s10-label{font-size:10px}
+ .s10-value{gap:8px clamp(10px,3vw,16px);margin:16px 0 11px}
+ .s10-value strong{font-size:25px}
+ .s10-value span{font-size:13px;gap:4px}
+ .s10-order .rb-upwork,.s10-end .rb-upwork{width:100%;justify-content:center;padding-inline:10px;font-size:14px}
+ .s10-detail .s10-contract{text-align:center;margin-top:6px;font-size:12px}
+ .s10-safe{font-size:14px}
+ .s10-detail .s10-demo,.s10-safeguards,.s10-case{padding:19px 17px}
+ .s10-demo-head{gap:6px}
+ .s10-demo-head span{font-size:9px;letter-spacing:.065em}
+ .s10-demo-head b{font-size:15px}
+ .s10-demo h2{font-size:21px}
+ .s10-switch{gap:18px}
+ .s10-switch button{font-size:13px}
+ .s10-demo .s10-state dl>div{font-size:13px}
+ .s10-state dd{gap:4px}
+ .s10-state p{font-size:14px}
+ .s10-state,.s10-state[hidden]{padding-top:7px}
+ .s10-source{margin-top:14px}
+ .s10-faq summary{padding:15px 0}
+ .s10-items li,.s10-case p:not(.s10-label){font-size:15px}
+ .s10-images{gap:8px}
+ .s10-note{grid-template-columns:1fr;gap:3px}
+ .s10-note b:not(:first-child){margin-top:9px}
+ .s10-enlarge span{font-size:12px;padding:7px;gap:4px}
+ .s10-end h2{font-size:23px}
+}
+@media(max-width:380px){
+ .s10-value span{font-size:12px}
+ .s10-value strong{font-size:22px}
+ .s10-value{gap:9px}
+ .s10-value svg{display:none}
+ .s10-switch{gap:10px;justify-content:space-between}
+ .s10-demo-head span{max-width:84px;text-align:right}
+ .s10-order .rb-upwork,.s10-end .rb-upwork{font-size:13px;gap:6px}
+ .rb-service.s10-row{grid-template-columns:19px 1fr 44px;gap:8px}
+ .s10-row .rb-service-copy h2{font-size:20px}
+}
+@media(min-width:381px) and (max-width:760px){.rb-service.s10-row{grid-template-columns:26px minmax(0,1fr) 44px}}
+.s10-demo-actions{display:flex;justify-content:space-between;align-items:center;gap:14px 18px;flex-wrap:wrap;margin-top:20px}
+.s10-demo-actions .s10-source{margin:0;font-weight:500;color:#dde6e4}
+.s10-try{display:inline-flex;gap:9px;align-items:center;background:#cbf5df;color:#0c3326;padding:10px 14px;min-height:42px;border:0;font-size:14px;font-weight:650;line-height:1.25}
+.s10-try:hover{background:white}
+.s10-detail .s10-terms{margin-top:12px;max-width:63ch;line-height:1.52;font-size:14px}
+.s10-detail .s10-terms a{text-underline-offset:3px;color:var(--accent);font-weight:550;white-space:nowrap}
+.s10-end .rb-upwork{flex-shrink:0}
+.lab{border:0;border-top:4px solid #116b4a;margin:auto;padding:30px;max-width:min(92vw,520px);width:100%;max-height:94dvh;color:#141e20;overscroll-behavior:contain}
+.lab::backdrop{background:#05100fd6}
+.lab h2{font-size:26px;line-height:1.18;letter-spacing:-.035em;margin:13px 0}
+.lab p:not(.s10-label){color:#3b4745;font-size:15px;line-height:1.48}
+.lab p.s10-label{margin-right:26px;font-size:10px}
+.lab-close{position:absolute;right:12px;top:10px;background:transparent;color:#172a26;border:none;width:40px;height:40px;font-size:26px}
+.lab-card{background:#eff4f2;padding:18px;margin:18px 0 13px;font-size:15px}
+.lab-card b{font-weight:640;font-size:16px;display:block}
+.lab-card label{display:block;font-size:13px;font-weight:550;margin:13px 0 5px}
+.lab-card select{width:100%;color:#192520;background:white;font:inherit;min-height:42px;border:1px solid #91aaa0;padding:6px 8px}
+.lab-pair{display:flex;gap:10px}
+.lab-card button{flex:1;min-height:42px;max-width:100%;padding:10px 12px;border:none;background:#105d44;color:white;font-size:14px;line-height:1.25;font-weight:600;margin-top:15px}
+.lab-card button:disabled{background:#d6dfdc;color:#455b54;cursor:default}
+.lab-card button:enabled:hover{background:#092c22}
+.lab-card dl{margin-top:10px}
+.lab-card dl>div:not([hidden]){display:flex;justify-content:space-between;gap:15px;padding:6px 0;border-bottom:1px solid #d5ded9;font-size:14px}
+.lab-card dd{font-weight:600}
+.lab-output{font-size:15px;line-height:1.5;white-space:pre-line;min-height:46px}
+.lab-output[data-state=ok]{color:#035a40}
+.lab-output[data-state=warn]{color:#8a3816}
+.lab-foot{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-top:17px;padding-top:12px;border-top:1px solid #d7dddb}
+.lab-foot small{font-size:12px;color:#606963;line-height:1.4;max-width:40ch}
+.lab-reset{background:none;border:none;color:#185441;text-decoration:underline;font-size:14px;padding:8px 2px}
+@media(max-width:550px){
+.s10-try{font-size:13px;padding:9px 11px}
+.s10-demo-actions{gap:10px 14px;margin-top:15px}
+.s10-demo-actions .s10-source{font-size:12px;min-height:30px}
+.lab{padding:20px;max-width:94vw}
+.lab h2{font-size:23px}
+.lab-card{padding:13px}
+.lab-card select{font-size:16px}
+.lab-card button{font-size:13px;padding:10px 8px}
+}
+@font-face{font-family:ReportFace;src:url("assets/rango-b-v12/Fraunces_400Regular.woff") format("woff");font-display:swap}
+@font-face{font-family:ReportMono;src:url("assets/rango-b-v12/DMMono_400Regular.woff") format("woff");font-display:swap}
+@font-face{font-family:ReportText;src:url("assets/rango-b-v12/Inter_400Regular.woff") format("woff");font-display:swap;font-weight:400}
+@font-face{font-family:ReportText;src:url("assets/rango-b-v12/Inter_700Bold.woff") format("woff");font-display:swap;font-weight:700}
+.tv-report{
+ container:report / inline-size;align-self:start;min-width:0;isolation:isolate;
+ color:#0a0a0b;font:400 1rem/1.3 ReportText,Arial,sans-serif;
+ --foil:url("assets/rango-b-v12/metal.svg");--carbon:url("assets/rango-b-v8/bb40c40c79b12e64.jpg");--copper:#feb574;--margin:4.22cqw;
+ --light:43%;--warm:0;--ink:#0a090a;
+}
+.tv-hero{
+ position:relative;isolation:isolate;overflow:hidden;min-height:39.6cqw;
+ padding:4.7cqw var(--margin) 6.2cqw;background:#010101;color:white;
+}
+.tv-sky{
+ position:absolute;pointer-events:none;z-index:-3;left:26%;top:45%;width:89%;aspect-ratio:16/9;transform:translateY(-46%);
+}
+.tv-sky img,.tv-sky svg{display:block;position:absolute;inset:0;width:100%;height:100%}
+.tv-sky img{filter:contrast(1.24) saturate(1.17) brightness(.97)}
+.tv-hero::before{
+ content:"";background:
+ radial-gradient(ellipse 22% 23% at 49% 67%,rgba(0,0,0,.49),transparent 79%),
+ linear-gradient(107deg,#010101 0%,#010101 22%,rgba(1,1,1,.96) 32%,rgba(1,1,1,.86) 43%,rgba(1,1,1,.7) 51%,rgba(1,1,1,.18) 60%,rgba(1,1,1,0) 69%),
+ linear-gradient(180deg,transparent 80%,rgba(0,0,0,.32));
+ position:absolute;inset:0;z-index:-2;pointer-events:none;
+}
+.tv-plasma{mix-blend-mode:screen}
+.tv-halo{filter:blur(23px);opacity:.78}
+.tv-tracks{filter:blur(2px);opacity:.8}
+.tv-current{stroke-dasharray:8 92;stroke-dashoffset:9;animation:tv-stream 5s linear infinite}
+.tv-current.tv-orbit{stroke-dasharray:14 86;animation-duration:10s;animation-delay:-5s}
+.tv-current.tv-arc{stroke-dasharray:5 95;animation-delay:-2.7s}
+.tv-report:not(.tv-visible) .tv-current{animation-play-state:paused}
+@keyframes tv-stream{0%{stroke-dashoffset:14;opacity:0}20%,79%{opacity:1}100%{stroke-dashoffset:-86;opacity:0}}
+.tv-edge{
+ position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(122deg,rgba(4,5,8,.74),rgba(6,7,9,.29)),var(--carbon) right bottom / 53% auto no-repeat;
+ --falloff:radial-gradient(ellipse 47% 40% at 104% 112%,#000 18%,rgba(0,0,0,.93) 40%,rgba(0,0,0,.52) 62%,rgba(0,0,0,.13) 83%,transparent 100%);
+ -webkit-mask-image:var(--falloff);mask-image:var(--falloff);
+}
+.tv-imprint{display:flex;align-items:center;gap:1.9cqw;line-height:1.2;font-size:max(1rem,3.24cqw)}
+.tv-imprint b{letter-spacing:-.046em;-webkit-text-stroke:.035em currentColor}
+.tv-imprint span{font:400 max(.75rem,2.14cqw)/1.08 ReportMono,monospace;letter-spacing:.003em;border-left:1px solid #e1e0db;padding-left:1.9cqw}
+.s10-detail .tv-report h2{color:white;margin:4.36cqw 0 1.58cqw;font:400 7.9cqw/1.06 ReportFace,Georgia,serif;letter-spacing:-.053em;white-space:nowrap}
+.tv-hero h2 em{font-style:normal;color:var(--copper);letter-spacing:-.034em}
+.tv-hero>p{font-size:max(1rem,2.69cqw);line-height:1.31;letter-spacing:-.021em;width:55%;text-shadow:0 1px 6px #000,0 0 12px #0009;text-wrap:pretty}
+.tv-sheet{position:relative;isolation:isolate;padding:0 var(--margin) 3.94cqw;
+ background:linear-gradient(170deg,rgba(255,255,255,.53),#ffffff14 58%,#22201f1c),linear-gradient(115deg,#c0c0c2,#ebebec 39%,#dadadc 60%,#bcbcbe)}
+.tv-sheet::before,.tv-sheet::after{position:absolute;inset:0;pointer-events:none;z-index:-1;content:""}
+.tv-sheet::before{background-image:var(--foil);background-size:clamp(260px,63cqw,780px) auto;mix-blend-mode:hard-light;opacity:.14}
+.tv-sheet::after{background:linear-gradient(104deg,transparent calc(var(--light) - 23%),#fffbf44d var(--light),transparent calc(var(--light) + 23%));opacity:var(--warm);transition:opacity .5s}
+.tv-score,.tv-toggle,.tv-actions{display:flex;align-items:center;line-height:1.22}
+.tv-score{min-height:max(3.7rem,9.65cqw);gap:1.94cqw;letter-spacing:-.03em;font-size:max(.925rem,2.51cqw);padding:1.9cqw 0}
+.tv-score strong{font-size:max(1.5rem,4.46cqw);font-weight:700;line-height:1;letter-spacing:-.034em;-webkit-text-stroke:.023em currentColor}
+.tv-ticks{flex:none;display:flex;gap:.55cqw;margin:0 .62cqw 0 auto;transform:skewX(-19deg)}
+.tv-ticks i{width:.75cqw;height:3.25cqw;background:var(--ink)}
+.tv-ticks i:nth-child(6n+7){margin-left:1.36cqw}
+.tv-visible .tv-ticks i{animation:tv-scan .64s ease-out both;animation-delay:calc(.11s + var(--i)*.055s)}
+@keyframes tv-scan{0%{background:#777;opacity:.32}28%{background:#ce5e0f;opacity:1;box-shadow:0 0 .7cqw #ff9b33aa}100%{background:#0b0a0a;box-shadow:none}}
+.tv-toggle{width:100%;border:0;border-top:1px solid #272424;padding:0;min-height:max(3rem,7.65cqw);background:transparent;justify-content:space-between;
+ font:700 max(1rem,3.01cqw)/1.23 ReportText,Arial,sans-serif;letter-spacing:-.04em;transition:color .18s;color:inherit}
+.tv-toggle i{position:relative;display:block;width:max(14px,1.91cqw);aspect-ratio:1;margin-right:.2cqw}
+.tv-toggle i::before,.tv-toggle i::after{content:"";position:absolute;width:100%;height:18%;top:41%;left:0;background:currentColor;transition:transform .28s}
+.tv-toggle i::after{transform:rotate(90deg)}
+.tv-toggle[aria-expanded=true] i::after{transform:rotate(0)}
+.tv-notes{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .32s ease,opacity .25s ease}
+.tv-notes[aria-hidden=false]{grid-template-rows:1fr;opacity:1}
+.tv-notes>div{min-height:0;overflow:hidden}
+.tv-notes dl{display:grid;gap:1em;border-top:1px solid #03030240;padding:1em 0 1.25em;font-size:clamp(1rem,2.35cqw,1.28rem);line-height:1.46;letter-spacing:-.012em}
+.tv-notes dl>div{display:grid;grid-template-columns:27% 1fr;gap:3.5%}
+.tv-notes dt{font-weight:700;letter-spacing:-.025em}
+.tv-notes dl>div+div dt{color:#7b3104}
+.tv-actions{border-top:1px solid #272424;padding-top:3.14cqw;justify-content:space-between;gap:2cqw}
+.tv-actions .s10-try{background:#0c0c0c;color:#fff;gap:2.5cqw;justify-content:space-between;min-height:max(2.75rem,6.79cqw);border-radius:0;padding:.6em 2.45cqw;
+ font:700 max(.94rem,2.78cqw)/1.2 ReportText,Arial,sans-serif;letter-spacing:-.035em;transition:background .2s}
+.tv-actions .s10-try svg{width:1.03em;height:1em;transition:transform .24s}
+.tv-actions .s10-try:is(:hover,:focus-visible){background:#742c06}
+.tv-actions .s10-try:hover svg{transform:translateX(.29em)}
+.tv-actions a{font-size:max(.88rem,2.58cqw);display:inline-flex;gap:.35em;align-items:center;letter-spacing:-.03em;text-decoration:none;border-bottom:1.5px solid currentColor;padding:.15em 0 .07em;line-height:1.12;transition:color .18s;white-space:nowrap}
+.tv-actions a:is(:hover,:focus-visible),.tv-toggle:is(:hover,:focus-visible){color:#7d3206}
+.tv-actions a span{font:1em/1 Arial,sans-serif}
+.tv-report .tv-credit{font:400 max(.75rem,1.99cqw)/1.2 ReportMono,monospace;margin-top:1.65cqw}
+.s10-detail .tv-report :is(a,button):focus-visible{outline:2px solid #763600;outline-offset:3px}
+@container report (max-width:546px){
+ .tv-hero{padding-block:5.2cqw 7.6cqw}
+ .tv-sky{width:95%;left:24%;top:44%}
+ .tv-hero>p{width:59%;font-size:max(.938rem,3.12cqw)}
+ .s10-detail .tv-report h2{margin-block:5.1cqw 2.3cqw;font-size:8.35cqw}
+ .tv-hero::before{background:linear-gradient(105deg,#000 10%,#000e 35%,#000b 51%,transparent 71%),linear-gradient(0deg,#0007,transparent 42%)}
+ .tv-sheet{padding-bottom:4.65cqw}
+ .tv-score{gap:2cqw}
+ .tv-score>span{line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+ .tv-score strong{font-size:5.9cqw}
+ .tv-ticks i{height:4.7cqw}
+ .tv-toggle{min-height:3.2rem;font-size:clamp(1rem,4cqw,1.2rem)}
+ .tv-notes dl>div{display:block}
+ .tv-notes dt{margin-bottom:4px}
+ .tv-actions{padding-top:4.25cqw}
+ .tv-actions .s10-try{gap:2cqw;padding-inline:3.3cqw}
+ .tv-report .tv-credit{margin-top:2.7cqw}
+}
+@container report (max-width:425px){
+ .tv-hero{padding-block:5.8cqw 9cqw}
+ .tv-sky{width:108%;left:23%;top:40%;mask-image:linear-gradient(to bottom,transparent,#000 9%,black 85%,transparent)}
+ .tv-imprint{gap:3.2cqw}
+ .tv-imprint span{padding-left:3.3cqw}
+ .s10-detail .tv-report h2{margin-block:8.1cqw 3.4cqw;font-size:8.75cqw;letter-spacing:-.05em;text-shadow:0 2px 15px #000}
+ .tv-hero>p{width:70%;line-height:1.36;text-wrap:balance}
+ .tv-hero::before{background:linear-gradient(102deg,#000 0%,#000e 28%,#000b 56%,transparent 76%),linear-gradient(0deg,#0009 26%,transparent 53%)}
+ .tv-score{min-height:4.05rem}
+ .tv-score strong{font-size:6.55cqw}
+ .tv-score span{font-size:.875rem;max-width:10.2em}
+ .tv-actions .s10-try{font-size:.9rem}
+ .tv-actions a{font-size:.86rem}
+ .tv-imprint b{font-size:1rem}
+}
+@container report (max-width:330px){
+ .tv-actions .s10-try svg{display:none}
+ .tv-actions .s10-try{font-size:.87rem}
+ .tv-actions a{font-size:.825rem}
+ .tv-score{flex-wrap:wrap;padding:14px 0;justify-content:space-between;gap:6px}
+ .tv-score span{order:3;max-width:none;flex-basis:100%}
+ .tv-ticks i{height:15px;width:3px}
+ .tv-hero>p{width:80%}
+ .tv-imprint span{font-size:.72rem}
+}
+@container report (max-width:270px){
+ .tv-actions{flex-direction:column;gap:12px}
+ .tv-actions .s10-try{width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+ .tv-report *,.tv-report *::after,.tv-report *::before{animation:none!important;transition:none!important}
+ .tv-plasma,.tv-sheet::after{display:none}
+}
+.lab[data-kind="readiness"]{border-top:3px solid #e3914d;font-family:ReportText,Arial,sans-serif;background:#fff;padding:clamp(1.15rem,3vw,2.25rem);max-width:min(94vw,548px)}
+.lab[data-kind="readiness"] .s10-label{color:#78441e;font:400 .76rem/1.4 ReportMono,monospace;letter-spacing:.06em}
+.lab[data-kind="readiness"] h2{font:400 clamp(1.8rem,3.1vw,2.22rem)/1.08 ReportFace,Georgia,serif;letter-spacing:-.045em}
+.lab[data-kind="readiness"] .lab-card{background:#f1f1f2;color:#131313;border-top:1px solid #a9abad}
+.lab[data-kind="readiness"] .lab-card dl>div{border-color:#cbcdd0}
+.lab[data-kind="readiness"] .lab-card dl>div:last-child dd{color:#863a08}
+.lab[data-kind="readiness"] .lab-card button{background:#111;color:white}
+.lab[data-kind="readiness"] .lab-card button:is(:hover,:focus-visible){background:#7a360b}
+.lab[data-kind="readiness"] .lab-pair button[aria-pressed=true]{box-shadow:0 0 0 2px white,0 0 0 4px #ce6c21}
+.lab[data-kind="readiness"] .lab-output{min-height:4.65em}
+.lab[data-kind="readiness"] .lab-reset{color:#202124}
+@media(min-width:851px){
+ #readiness .s10-lead{grid-template-columns:minmax(0,1fr) minmax(0,1.075fr);gap:clamp(28px,4.4vw,74px)}
+ #readiness .s10-offer{align-self:start;padding-block:clamp(4px,.8vw,14px)}
+}
+/* Original art is a single square atlas. Each view frames its own sky. */
+#diagnosis{--tone:#ffd28e;--deep:#713d05;--highlight:#d5a660;--art-x:0%;--art-y:0%;--art-w:57%;--art-l:45%;--art-t:49%}
+#bugfix{--tone:#ff986d;--deep:#8c3611;--highlight:#ee7a49;--art-x:100%;--art-y:0%;--art-w:50%;--art-l:50%;--art-t:56%}
+#deploy{--tone:#8fccff;--deep:#134e78;--highlight:#509bd8;--art-x:0%;--art-y:100%;--art-w:66%;--art-l:30%;--art-t:55%}
+#rescue{--tone:#86e3de;--deep:#005955;--highlight:#3eb4ac;--art-x:100%;--art-y:100%;--art-w:56%;--art-l:49%;--art-t:48%}
+.service-report{--copper:var(--tone)}
+.case-sky{
+ position:absolute;z-index:-3;pointer-events:none;aspect-ratio:1;
+ left:var(--art-l);top:var(--art-t);width:var(--art-w);transform:translateY(-50%);
+ background-image:url("assets/rango-b-v12/atlas.webp");background-size:200% 200%;background-repeat:no-repeat;
+ background-position:var(--art-x) var(--art-y);
+ -webkit-mask-image:linear-gradient(to right,transparent,black 20%,black 99.6%,transparent);
+ mask-image:linear-gradient(to right,transparent,black 20%,black 99.6%,transparent);
+}
+#deploy .case-sky{width:73%;left:27%;mask-image:linear-gradient(90deg,transparent 1%,black 19%)}
+.service-report .tv-hero::before{background:linear-gradient(98deg,#000 0%,#000 28%,#000c 46%,#0007 55%,transparent 68%),linear-gradient(0deg,#0009,transparent 24%)}
+#diagnosis .tv-hero::before{background:linear-gradient(99deg,#000 0%,#000 27%,#0008 51%,transparent 67%),linear-gradient(0deg,#0009,transparent 24%)}
+#bugfix .tv-hero::before{background:linear-gradient(104deg,#000 0%,#000 37%,#000a 53%,transparent 72%),linear-gradient(0deg,#000c,transparent 29%)}
+#deploy .tv-hero::before{background:linear-gradient(96deg,#000 0%,#000 31%,#000d 45%,#0009 53%,transparent 68%),linear-gradient(0deg,#000b,transparent 28%)}
+.service-report .tv-hero>p{width:56%;text-wrap:pretty}
+.service-report .tv-hero h2{letter-spacing:-.05em}
+.service-report .tv-hero h2 em{letter-spacing:-.04em}
+.case-light,.case-light::after{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
+.case-light{animation:glint 8s ease-in-out infinite alternate;animation-play-state:paused}
+.tv-visible .case-light{animation-play-state:running}
+#diagnosis .case-light{background:radial-gradient(circle at 72% 30%,white 0%,#ffd589ae 2%,#ffb53d55 6%,transparent 17%);animation-duration:5s}
+#bugfix .case-light{background:radial-gradient(ellipse 25% 18% at 51% 27%,#ffd190a3,transparent),radial-gradient(ellipse 12% 18% at 82% 43%,#fe651985,transparent);animation-duration:3s}
+#deploy .case-light{background:radial-gradient(ellipse at 76% 35%,white 0%,#ffe9ba99 2%,#ffb3474a 6%,transparent 16%),radial-gradient(ellipse 13% 3% at 76% 35%,#ffe1a1bb,transparent);animation-duration:6s}
+#rescue .case-light{background:radial-gradient(circle at 53% 48%,#fff8d5 0%,#ffca8455 9%,transparent 21%),radial-gradient(ellipse at 39% 35%,#298a98ad 0%,transparent 19%),radial-gradient(ellipse at 71% 61%,#2089cd61 0%,transparent 19%);animation-duration:5s}
+@keyframes glint{0%,13%{opacity:.05}62%{opacity:.89}100%{opacity:.28}}
+.service-report .tv-toggle:is(:hover,:focus-visible),.service-report .tv-actions a:is(:hover,:focus-visible),.service-report .tv-notes dl>div+div dt{color:var(--deep)}
+.service-report .s10-try:is(:hover,:focus-visible){background:var(--deep)}
+.service-report .tv-notes dl{font-size:clamp(1rem,2.5cqw,1.28rem)}
+.service-report .tv-notes dl>div{grid-template-columns:28% minmax(0,1fr)}
+.service-report .tv-notes dt{overflow-wrap:break-word}
+.service-report .tv-score{font-variant-numeric:tabular-nums}
+.field-checks{display:flex;align-items:center;gap:2.4cqw;margin-left:auto;white-space:nowrap}
+.field-checks b{font:400 max(.87rem,2.4cqw)/1.1 ReportMono,monospace;letter-spacing:-.04em}
+.field-checks b+b{color:#8c3205}
+#bugfix .tv-score{justify-content:space-between;gap:2.8cqw}
+.old-booking,.new-booking{display:flex;align-items:baseline;gap:1.5cqw}
+#bugfix .tv-score small{font:400 max(.83rem,2.12cqw)/1.2 ReportMono,monospace;letter-spacing:-.05em;color:#393733}
+#bugfix .tv-score s,#bugfix .tv-score b{font-size:max(1rem,3.25cqw)}
+#bugfix .tv-score s{text-decoration-color:#a4411e;text-decoration-thickness:.095em;color:#504b48}
+.change-arrow{flex:1;width:12cqw;max-width:17%;height:auto}
+.lead-meter{margin-left:auto;display:flex;gap:1cqw}
+.lead-meter i{width:4.2cqw;height:2.92cqw;background:#0c0c0c}
+.lead-meter i:nth-child(odd){background:transparent;border:1px solid #585a5d}
+#rescue .tv-ticks{gap:.76cqw}
+#rescue .tv-ticks i{width:.91cqw}
+#rescue .tv-ticks i:nth-child(6n+7){margin-left:0}
+#rescue .tv-ticks i:nth-child(5n+6){margin-left:1.32cqw}
+#rescue .tv-visible .tv-ticks i{animation-name:case-scan}
+@keyframes case-scan{0%{opacity:.28}28%{opacity:1;background:#16736b}100%{background:#0b0a0a}}
+.tv-visible :is(.field-checks b,.new-booking b,.lead-meter i){animation:case-data .52s cubic-bezier(.22,.6,.28,1) both}
+.tv-visible .new-booking b,.tv-visible .field-checks b+b{animation-delay:.36s}
+.tv-visible .lead-meter i:nth-child(2){animation-delay:.16s}
+.tv-visible .lead-meter i:nth-child(3){animation-delay:.32s}
+.tv-visible .lead-meter i:nth-child(4){animation-delay:.48s}
+@keyframes case-data{from{opacity:.15;transform:translateY(.25em)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:851px){
+ .s10-detail:not(#readiness) .s10-lead{grid-template-columns:minmax(0,1fr) minmax(0,1.075fr);gap:clamp(28px,4.4vw,74px)}
+ .s10-detail:not(#readiness) .s10-offer{align-self:start;padding-block:clamp(4px,.8vw,14px)}
+}
+@container report (max-width:546px){
+ .service-report .tv-hero>p{width:59%}
+ .case-sky{mask-image:linear-gradient(90deg,transparent,black 20%)}
+ .old-booking,.new-booking{display:grid;gap:.5cqw}
+ #bugfix .tv-score small{font-size:.81rem}
+ #bugfix .tv-score{padding-block:2.4cqw}
+ .service-report .tv-score{min-height:4.1rem}
+ .service-report .tv-hero h2{text-shadow:0 1px 15px #000b}
+}
+@container report (max-width:425px){
+ .case-sky{top:41%;mask-image:radial-gradient(ellipse 76% 54% at 60% 48%,black 62%,transparent 98%)}
+ #diagnosis .case-sky{width:72%;left:40%}
+ #bugfix .case-sky{width:61%;left:49%;top:44%}
+ #deploy .case-sky{width:84%;left:20%;top:45%;mask-image:linear-gradient(0deg,transparent,black 26%)}
+ #rescue .case-sky{width:70%;left:46%}
+ .service-report .tv-hero>p{width:70%;text-wrap:balance}
+ .s10-detail .service-report .tv-hero::before{background:linear-gradient(103deg,#000 18%,#000c 45%,#0008 58%,transparent 72%),linear-gradient(0deg,#000c 20%,transparent 57%)}
+ .field-checks{gap:1.8cqw}
+ .field-checks b{font-size:.79rem}
+ .lead-meter i{width:5cqw;height:4cqw}
+ .service-report .tv-score>span{max-width:8.9em}
+ .service-report .tv-hero{min-height:13rem}
+ .service-report .tv-imprint span{font-size:max(.72rem,3.04cqw)}
+}
+@container report (max-width:330px){
+ .service-report .tv-hero>p{width:78%;text-wrap:pretty}
+ .service-report .tv-score>span{max-width:100%}
+ .service-report .tv-score{min-height:4.3rem}
+ .service-report .tv-hero h2{font-size:9.1cqw}
+ .s10-detail .service-report .tv-hero::before{background:linear-gradient(100deg,#000 24%,#000b 52%,transparent 76%),linear-gradient(0deg,#000e 21%,transparent 55%)}
+ .service-report .tv-toggle{font-size:.985rem}
+ .service-report .tv-imprint{gap:2.2cqw}
+ .service-report .tv-imprint span{padding-left:2.2cqw}
+ .service-report .tv-actions a{font-size:.8rem}
+ #bugfix .tv-score>div{display:grid}
+}
+.lab:not([data-kind="readiness"]){border-top:3px solid var(--highlight);font-family:ReportText,Arial,sans-serif;background:#fff;padding:clamp(1.2rem,3vw,2.25rem);max-width:min(94vw,548px)}
+.lab:not([data-kind="readiness"]) .s10-label{color:var(--deep);font:400 .76rem/1.4 ReportMono,monospace;letter-spacing:.05em}
+.lab:not([data-kind="readiness"]) h2{font:400 clamp(1.82rem,3.1vw,2.24rem)/1.1 ReportFace,Georgia,serif;letter-spacing:-.042em}
+.lab:not([data-kind="readiness"]) .lab-card{background:#f1f1f2;color:#131313;border-top:1px solid #b8b8b8}
+.lab:not([data-kind="readiness"]) .lab-card dl>div{border-color:#cacbce}
+.lab:not([data-kind="readiness"]) .lab-card select{border-color:#a9a9a9;color:#131313}
+.lab:not([data-kind="readiness"]) .lab-card button:enabled{background:#111;color:#fff}
+.lab:not([data-kind="readiness"]) .lab-card button:enabled:is(:hover,:focus-visible){background:var(--deep)}
+.lab:not([data-kind="readiness"]) .lab-reset{color:#232322}
+.lab:not([data-kind="readiness"]) .lab-output{min-height:3.2em}
+</style><!--Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+–––––––––––––––––––––––––––––-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+–––––––––––––––––––––––––––––-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting – in part or in whole – any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2020 The DM Mono Project Authors (https://www.github.com/googlefonts/dm-mono)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+–––––––––––––––––––––––––––––-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+–––––––––––––––––––––––––––––-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting – in part or in whole – any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+–––––––––––––––––––––––––––––-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+–––––––––––––––––––––––––––––-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting – in part or in whole – any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+--></head>
 <body class="rb-page">
 <a class="rb-skip" href="#main">Skip to content</a>
 <header class="site-header rb-header">
-<a class="wordmark" href="https://sintara-studios.com/">SINTARA</a>
+<a class="wordmark" href="index.html">SINTARA</a>
 <div class="orbit" aria-hidden="true"><img src="assets/rango-b-v8/2a74124290427eea.webp" width="1920" height="1080" alt=""></div><nav class="rb-nav" aria-label="Sintara areas">
-<a href="https://sintara-studios.com/studio.html"><span class="mini-symbol mini-sun" aria-hidden="true"></span>Studio</a>
-<a href="https://sintara-studios.com/projects.html"><span class="mini-symbol mini-hole" aria-hidden="true"></span>Projects</a>
+<a href="studio.html"><span class="mini-symbol mini-sun" aria-hidden="true"></span>Studio</a>
+<a href="projects.html"><span class="mini-symbol mini-hole" aria-hidden="true"></span>Projects</a>
 </nav>
 </header>
 <main id="main">
 <section class="rb-hero rb-wrap">
-<p class="rb-kicker"><a href="https://sintara-studios.com/projects.html">SINTARA PROJECTS</a> / RANGO B</p>
+<p class="rb-kicker"><a href="projects.html">SINTARA PROJECTS</a> / RANGO B</p>
 <div class="rb-hero-content">
 <div class="rb-introduction">
 <h1>Web problems.<br>Clear solutions.</h1>
@@ -1115,63 +1882,319 @@ article:is(:hover,:focus-within) .shot span:last-child{opacity:1}
 </div>
 </section>
 <section id="services" class="rb-wrap rb-services" aria-label="Services">
-<div class="rb-section-label"><h2>Services</h2><span>Fixed-price packages</span></div>
-<a class="rb-service" href="#diagnosis">
+<div class="rb-section-label"><h2>Services</h2><span>Fixed price · ↗ Upwork</span></div>
+<div class="rb-service s10-row">
 <div class="rb-service-media" aria-hidden="true"><img src="assets/rango-b-v8/fbdf058a779ed3e6.jpg" alt="" width="1125" height="750"></div>
 <span class="rb-number">01</span>
-<div class="rb-service-copy"><h2>Technical Diagnosis</h2><p>Find out why one technical issue is happening, and what to do next.</p></div>
+<div class="rb-service-copy"><h2><a class="s10-name" href="#diagnosis">Technical Diagnosis</a></h2><p>Find out why one technical issue is happening, and what to do next.</p><span class="s10-hint">Details &amp; demo <svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="m9 5 7 7-7 7"/></svg></span></div>
 <div class="rb-service-meta"><strong>USD 59</strong><span>3 days · 1 revision</span></div>
-<span class="rb-service-arrow" aria-hidden="true">↗</span>
-</a><a class="rb-service" href="#bugfix">
+<a class="rb-service-arrow" href="https://www.upwork.com/services/product/development-it-a-technical-diagnosis-of-one-web-app-issue-2127896764898806477" target="_blank" rel="noopener" title="View Technical Diagnosis on Upwork" aria-label="View Technical Diagnosis package on Upwork (opens in a new tab)"><span aria-hidden="true">↗</span></a></div><div class="rb-service s10-row">
 <div class="rb-service-media" aria-hidden="true"><img src="assets/rango-b-v8/8dc67bfdbbcbb4b8.jpg" alt="" width="1125" height="747"></div>
 <span class="rb-number">02</span>
-<div class="rb-service-copy"><h2>Bugfix Express</h2><p>Correct one reproducible website or web app bug and verify the result.</p></div>
+<div class="rb-service-copy"><h2><a class="s10-name" href="#bugfix">Bugfix Express</a></h2><p>Correct one reproducible website or web app bug and verify the result.</p><span class="s10-hint">Details &amp; demo <svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="m9 5 7 7-7 7"/></svg></span></div>
 <div class="rb-service-meta"><strong>USD 99</strong><span>3 days · 1 revision</span></div>
-<span class="rb-service-arrow" aria-hidden="true">↗</span>
-</a><a class="rb-service" href="#deploy">
+<a class="rb-service-arrow" href="https://www.upwork.com/services/product/development-it-one-reproducible-web-app-bug-fixed-and-tested-2127190348816384162" target="_blank" rel="noopener" title="View Bugfix Express on Upwork" aria-label="View Bugfix Express package on Upwork (opens in a new tab)"><span aria-hidden="true">↗</span></a></div><div class="rb-service s10-row">
 <div class="rb-service-media" aria-hidden="true"><img src="assets/rango-b-v8/f93d29b7ecccf1b2.jpg" alt="" width="1125" height="750"></div>
 <span class="rb-number">03</span>
-<div class="rb-service-copy"><h2>Deploy Express</h2><p>Publish an existing website or app to a compatible host and verify it live.</p></div>
+<div class="rb-service-copy"><h2><a class="s10-name" href="#deploy">Deploy Express</a></h2><p>Publish an existing website or app to a compatible host and verify it live.</p><span class="s10-hint">Details &amp; demo <svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="m9 5 7 7-7 7"/></svg></span></div>
 <div class="rb-service-meta"><strong>USD 59</strong><span>3 days · 1 revision</span></div>
-<span class="rb-service-arrow" aria-hidden="true">↗</span>
-</a><a class="rb-service" href="#rescue">
+<a class="rb-service-arrow" href="https://www.upwork.com/services/product/development-it-a-node-js-web-app-deployed-and-verified-2127209351609778338" target="_blank" rel="noopener" title="View Deploy Express on Upwork" aria-label="View Deploy Express package on Upwork (opens in a new tab)"><span aria-hidden="true">↗</span></a></div><div class="rb-service s10-row">
 <div class="rb-service-media" aria-hidden="true"><img src="assets/rango-b-v8/0f359701e545a614.jpg" alt="" width="1125" height="750"></div>
 <span class="rb-number">04</span>
-<div class="rb-service-copy"><h2>AI App Rescue</h2><p>Restore one broken workflow in an existing AI-built web app.</p></div>
+<div class="rb-service-copy"><h2><a class="s10-name" href="#rescue">AI App Rescue</a></h2><p>Restore one broken workflow in an existing AI-built web app.</p><span class="s10-hint">Details &amp; demo <svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="m9 5 7 7-7 7"/></svg></span></div>
 <div class="rb-service-meta"><strong>USD 249</strong><span>5 days · 1 revision</span></div>
-<span class="rb-service-arrow" aria-hidden="true">↗</span>
-</a><a class="rb-service" href="#readiness">
+<a class="rb-service-arrow" href="https://www.upwork.com/services/product/development-it-a-targeted-recovery-of-your-ai-built-web-app-2128077007904768162" target="_blank" rel="noopener" title="View AI App Rescue on Upwork" aria-label="View AI App Rescue package on Upwork (opens in a new tab)"><span aria-hidden="true">↗</span></a></div><div class="rb-service s10-row">
 <div class="rb-service-media" aria-hidden="true"><img src="assets/rango-b-v8/5a2992a4e452b3a2.jpg" alt="" width="1125" height="2000" style="object-position:center 73%"></div>
 <span class="rb-number">05</span>
-<div class="rb-service-copy"><h2>Production Readiness</h2><p>Review a working web app, address one agreed issue and identify release risks.</p></div>
+<div class="rb-service-copy"><h2><a class="s10-name" href="#readiness">Production Readiness</a></h2><p>Review a working web app, address one agreed issue and identify release risks.</p><span class="s10-hint">Details &amp; demo <svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="m9 5 7 7-7 7"/></svg></span></div>
 <div class="rb-service-meta"><strong>USD 299</strong><span>5 days · 1 revision</span></div>
-<span class="rb-service-arrow" aria-hidden="true">↗</span>
-</a>
+<a class="rb-service-arrow" href="https://www.upwork.com/services/product/development-it-a-production-readiness-review-and-targeted-fixes-for-your-web-app-2128615957434138786" target="_blank" rel="noopener" title="View Production Readiness on Upwork" aria-label="View Production Readiness package on Upwork (opens in a new tab)"><span aria-hidden="true">↗</span></a></div>
 </section>
 <section class="rb-evidence rb-wrap" aria-labelledby="evidence-title"><div class="rb-evidence-heading"><h2 id="evidence-title" tabindex="-1">Evidence before claims.</h2><div><p>See what changed. Check the results.</p>Eight independent demos with test results and implementation notes.<div class="actions"><a class="go ink" href="https://github.com/SintaraAMV/rango-b-hub" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/84c95e1c4474eb67.svg">GitHub ↗</a><a class="go green" href="https://www.upwork.com/freelancers/omarm116" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/b956a663ec4d5cab.svg">Upwork portfolio ↗</a></div></div></div>
 <div id="cases" role="region" aria-label="Technical demos"><button id="prev" class="carousel-arrow" type="button" aria-label="Previous demonstration"></button><button id="next" class="carousel-arrow" type="button" aria-label="Next demonstration"></button><div id="window" aria-label="Drag or swipe to browse demonstrations"><div id="track"><article data-i="1"><button class="shot" aria-label="Inspect WordPress / Elementor Mobile layout"><span><img src="assets/rango-b-v8/9e960034997a185b.png" alt="Before"><em>Before</em></span><span><img src="assets/rango-b-v8/5c5d95fdac02aeec.png" alt="After"><em>After</em></span></button><small>Mobile layout</small><h3>WordPress / Elementor</h3><p>570 px of horizontal overflow removed at a 390 px viewport.</p><div class="actions"><a class="go ink" href="https://github.com/SintaraAMV/rango-b-hub#additional-published-portfolio-evidence" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/84c95e1c4474eb67.svg">GitHub overview ↗</a><a class="go green" href="https://www.upwork.com/services/product/development-it-one-reproducible-web-app-bug-fixed-and-tested-2127190348816384162" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/b956a663ec4d5cab.svg">View service ↗</a></div></article><article data-i="2"><button class="shot" aria-label="Inspect LeadBoard Cloudflare Pages"><span><img src="assets/rango-b-v8/fbbb6705abfb33a2.png" alt="Test report"><em>Test report</em></span><span><img src="assets/rango-b-v8/31e65f21f0e17d5e.png" alt="Deployment"><em>Deployment</em></span></button><small>Cloudflare Pages</small><h3>LeadBoard</h3><p>All 3 browser tests passed in this Vite deployment demo.</p><div class="actions"><a class="go ink" href="https://github.com/SintaraAMV/rango-b-hub#additional-published-portfolio-evidence" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/84c95e1c4474eb67.svg">GitHub overview ↗</a><a class="go green" href="https://www.upwork.com/services/product/development-it-a-node-js-web-app-deployed-and-verified-2127209351609778338" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/b956a663ec4d5cab.svg">View service ↗</a></div></article><article data-i="3"><button class="shot" aria-label="Inspect OrderDesk Read-only data integration"><span><!-- Photo: Kampus Production / Pexels 8636589 (illustrative). https://www.pexels.com/photo/computer-and-laptop-over-white-table-8636589/ --><img src="assets/rango-b-v8/bfb58fc260fe954d.jpg" alt="Illustration" title="Data-analysis workspace · Kampus Production / Pexels"><em>Illustration</em></span><span><img src="assets/rango-b-v8/a6193b430b161034.png" alt="Test report"><em>Test report</em></span></button><small>Read-only data integration</small><h3>OrderDesk</h3><p>4 of 4 CI jobs passed for the local integration demo.</p><div class="actions"><a class="go ink" href="https://github.com/SintaraAMV/rango-b-hub#additional-published-portfolio-evidence" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/84c95e1c4474eb67.svg">GitHub overview ↗</a><a class="go green" href="https://www.upwork.com/services/product/development-it-a-technical-diagnosis-of-one-web-app-issue-2127896764898806477" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/b956a663ec4d5cab.svg">View service ↗</a></div></article><article data-i="4"><button class="shot" aria-label="Inspect Agenda Clara Booking repair"><span><img src="assets/rango-b-v8/7137867afd2bd4fd.png" alt="Before"><em>Before</em></span><span><img src="assets/rango-b-v8/8b27126f5eacc0ab.png" alt="After"><em>After</em></span></button><small>Booking repair</small><h3>Agenda Clara</h3><p>Editing a note now preserves the cancelled booking status.</p><div class="actions"><a class="go ink" href="https://github.com/SintaraAMV/rango-b-bugfix-demo-realistic" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/84c95e1c4474eb67.svg">GitHub ↗</a><a class="go green" href="https://www.upwork.com/services/product/development-it-one-reproducible-web-app-bug-fixed-and-tested-2127190348816384162" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/b956a663ec4d5cab.svg">View service ↗</a></div></article><article data-i="5"><button class="shot" aria-label="Inspect TaskBoard Root cause analysis"><span><img src="assets/rango-b-v8/fbdf058a779ed3e6.jpg" alt="Illustration"><em>Illustration</em></span><span><strong>Trace the note from the form to the database.</strong><em>Investigation</em></span></button><small>Root cause analysis</small><h3>TaskBoard</h3><p>Investigating why a task note fails to persist in SQLite.</p><div class="actions"><a class="go ink" href="https://github.com/SintaraAMV/rango-b-diagnostic-demo-03" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/84c95e1c4474eb67.svg">GitHub ↗</a><a class="go green" href="https://www.upwork.com/services/product/development-it-a-technical-diagnosis-of-one-web-app-issue-2127896764898806477" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/b956a663ec4d5cab.svg">View service ↗</a></div></article><article data-i="6"><button class="shot" aria-label="Inspect LeadBoard Node.js / Express"><span><img src="assets/rango-b-v8/f93d29b7ecccf1b2.jpg" alt="Illustration"><em>Illustration</em></span><span><strong>Check the live lead list and its filters.</strong><em>Demo scope</em></span></button><small>Node.js / Express</small><h3>LeadBoard</h3><p>Deployment checks using synthetic leads and in-memory data.</p><div class="actions"><a class="go ink" href="https://github.com/SintaraAMV/rango-b-deploy-demo" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/84c95e1c4474eb67.svg">GitHub ↗</a><a class="go green" href="https://www.upwork.com/services/product/development-it-a-node-js-web-app-deployed-and-verified-2127209351609778338" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/b956a663ec4d5cab.svg">View service ↗</a></div></article><article data-i="7"><button class="shot" aria-label="Inspect OrderDesk AI app recovery"><span><img src="assets/rango-b-v8/0f359701e545a614.jpg" alt="Illustration"><em>Illustration</em></span><span><strong>Follow one order through the recovered workflow.</strong><em>Demo scope</em></span></button><small>AI app recovery</small><h3>OrderDesk</h3><p>Restoring a broken order workflow in a demo environment.</p><div class="actions"><a class="go ink" href="https://github.com/SintaraAMV/rango-b-ai-rescue-demo" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/84c95e1c4474eb67.svg">GitHub ↗</a><a class="go green" href="https://www.upwork.com/services/product/development-it-a-targeted-recovery-of-your-ai-built-web-app-2128077007904768162" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/b956a663ec4d5cab.svg">View service ↗</a></div></article><article data-i="8"><button class="shot" aria-label="Inspect TeamVault Release review"><span><img src="assets/rango-b-v8/5a2992a4e452b3a2.jpg" alt="Illustration"><em>Illustration</em></span><span><strong>Conditional GO</strong><em>Release verdict</em></span></button><small>Release review</small><h3>TeamVault</h3><p>Access and recovery checks for a private notes application.</p><div class="actions"><a class="go ink" href="https://github.com/SintaraAMV/rango-b-production-ready-demo" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/84c95e1c4474eb67.svg">GitHub ↗</a><a class="go green" href="https://www.upwork.com/services/product/development-it-a-production-readiness-review-and-targeted-fixes-for-your-web-app-2128615957434138786" target="_blank" rel="noopener"><img alt="" src="assets/rango-b-v8/b956a663ec4d5cab.svg">View service ↗</a></div></article></div></div></div></section>
 <section class="rb-trust" aria-labelledby="trust-title"><div class="rb-trust-copy"><p class="rb-kicker">CLIENT CONTROL</p><h2 id="trust-title"><svg class="trust-shield" viewBox="0 0 100 110" preserveAspectRatio="none" aria-hidden="true"><path d="M50 2 L97 19 L92 63 Q87 88 50 108 Q13 88 8 63 L3 19 Z" fill="#06553F"/><path d="M50 10 L88 24 L83 62 Q78 82 50 98 Q22 82 17 62 L12 24 Z" fill="none" stroke="#93C3B0" stroke-width="1.5"/><path d="M26 56 L43 73 L75 36" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your project.<br>Your control.</span></h2><p class="rb-trust-intro">Your live site stays untouched until you approve a change.</p><dl class="rb-trust-list"><div class="trust-entry" id="scope" tabindex="-1"><dt><svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 15l3 3 5-5"/></svg>Financial clarity.</dt><dd><strong class="trust-promise">No unapproved additional work.</strong>Price, scope and deliverables are agreed before work begins.</dd></div><div class="trust-entry"><dt><svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 0 1 20 0M5 12a7 7 0 0 1 14 0v2M8 12a4 4 0 0 1 8 0v1c0 3-.3 6-1 8M12 12v3c0 3-.4 5-1.5 7M5 15c0 3-.3 4-.8 5M20 17l-.5 3M8 15c0 2-.2 3-.8 5"/></svg>Restricted access.</dt><dd><strong class="trust-promise">You decide what to share.</strong>Only the access required for the agreed task is requested.</dd></div><div class="trust-entry" id="approval" tabindex="-1"><dt><svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M6 8v13M18 16V9a3 3 0 0 0-3-3h-3M12 6l3-3M12 6l3 3"/></svg>Change control.</dt><dd><strong class="trust-promise">Your approval comes first.</strong>Production changes require your authorization.</dd></div><div class="trust-entry" id="results" tabindex="-1"><dt><svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h3M8 13l3 3 5-5"/></svg>Verifiable results.</dt><dd><strong class="trust-promise">Evidence, not just promises.</strong>Review documented results and request one included revision within scope.</dd></div></dl><div class="trust-contract"><svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 6v6c0 5 4 8 9 10 5-2 9-5 9-10V6l-9-4Z"/><path d="m8 12 3 3 5-5"/></svg><div><p>Contracts and payments through Upwork.</p><a class="rb-textlink" href="https://support.upwork.com/hc/en-us/articles/4417282658963-Project-Catalog-contract-workroom">How Upwork Project Catalog works ↗</a></div></div><a class="rb-upwork" href="https://www.upwork.com/freelancers/omarm116"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="" width="24" height="24">Work with Sintara on Upwork<span aria-hidden="true">↗</span></a></div><div id="reel"><button type="button" class="frames" id="trust-slides" aria-label="Pause photographs" aria-pressed="false"><!-- Dan Davison / Pexels, Secure Login Screen with Password Entry: https://www.pexels.com/photo/secure-login-screen-with-password-entry-41507197/ --><img class="on" src="assets/rango-b-v8/554c816728372895.jpg" alt="Masked developer login on a computer screen" aria-hidden="true" draggable="false"><!-- Daniil Komov / Pexels, Programming Code Editors on Computer Screen: https://www.pexels.com/photo/programming-code-editors-on-computer-screen-34803968/ --><img class="" src="assets/rango-b-v8/68013c47f85021cd.jpg" alt="Software version history and source code on a monitor" aria-hidden="true" draggable="false"><!-- Christina Morillo / Pexels, Software Engineer Standing Beside Server Racks: https://www.pexels.com/photo/software-engineer-standing-beside-server-racks-1181354/ --><img class="" src="assets/rango-b-v8/d870160866b75798.jpg" alt="Engineer monitoring data servers with a laptop" aria-hidden="true" draggable="false"><!-- Atlantic Ambience / Pexels, Close-Up Shot of a Laptop Computer: https://www.pexels.com/photo/close-up-shot-of-a-laptop-computer-12969403/ --><img class="" src="assets/rango-b-v8/372ee8c3c15d4a74.jpg" alt="Web analytics dashboard illustrating measurable results" aria-hidden="true" draggable="false"></button><p class="photo-note">Illustrative photographs</p></div></section>
-</main><main id="diagnosis" class="rb-wrap rb-detail" hidden="hidden">
-<a class="rb-back" href="#services">← All services</a>
-<section class="rb-detail-hero"><div><p class="rb-kicker">RANGO B / SERVICE 01</p><h1>Technical Diagnosis</h1><p class="rb-intro">When something fails and the cause is unclear, start with evidence instead of guesswork.</p><div class="rb-detail-price"><strong>USD 59</strong><span>3 days · 1 revision included</span></div><a class="rb-upwork" href="https://www.upwork.com/services/product/development-it-a-technical-diagnosis-of-one-web-app-issue-2127896764898806477"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="" width="24" height="24">View package on Upwork<span aria-hidden="true">↗</span></a></div><div class="rb-detail-photo"><img src="assets/rango-b-v8/fbdf058a779ed3e6.jpg" alt="" width="1125" height="750"><span>Illustrative photograph</span></div></section>
-<section class="rb-detail-content"><div><h2>When this is a good fit</h2><ul><li>A reproducible error, unexpected behavior or a failing integration.</li><li>An issue involving website code, app logic, configuration, logs or data.</li></ul></div><div><h2>What you receive</h2><ul><li>Findings supported by the available evidence.</li><li>A likely or confirmed root cause, with limitations noted.</li><li>A prioritized repair plan and suggested verification steps.</li></ul></div><div><h2>What is outside the package</h2><p>Implementation, broad audits and guarantees that a cause can be confirmed without sufficient access.</p></div><div><h2>What we need from you</h2><p>A description of the issue, expected behavior, reproduction steps, relevant code or logs and permission to inspect the affected environment. Delivery starts after complete requirements.</p></div><div><h2>How we verify completion</h2><p>A written diagnosis and actionable next steps, with evidence and any remaining uncertainty.</p></div></section>
-<section class="rb-detail-bottom"><div><h2>Defined scope. Reviewable results.</h2><p>One included revision within the agreed package. If your project needs more, discuss a separate quote on Upwork before ordering.</p><a class="rb-textlink" href="https://github.com/SintaraAMV/rango-b-diagnostic-demo-03" target="_blank" rel="noopener">View the TaskBoard demo on GitHub ↗</a></div><a class="rb-upwork" href="https://www.upwork.com/services/product/development-it-a-technical-diagnosis-of-one-web-app-issue-2127896764898806477"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="" width="24" height="24">View package on Upwork<span aria-hidden="true">↗</span></a></section></main><main id="bugfix" class="rb-wrap rb-detail" hidden="hidden">
-<a class="rb-back" href="#services">← All services</a>
-<section class="rb-detail-hero"><div><p class="rb-kicker">RANGO B / SERVICE 02</p><h1>Bugfix Express</h1><p class="rb-intro">A specific problem deserves a specific fix: reproduce it, correct it and test the behavior that matters.</p><div class="rb-detail-price"><strong>USD 99</strong><span>3 days · 1 revision included</span></div><a class="rb-upwork" href="https://www.upwork.com/services/product/development-it-one-reproducible-web-app-bug-fixed-and-tested-2127190348816384162"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="" width="24" height="24">View package on Upwork<span aria-hidden="true">↗</span></a></div><div class="rb-detail-photo"><img src="assets/rango-b-v8/8dc67bfdbbcbb4b8.jpg" alt="" width="1125" height="747"><span>Illustrative photograph</span></div></section>
-<section class="rb-detail-content"><div><h2>When this is a good fit</h2><ul><li>HTML/CSS layout, responsive behavior, JavaScript/TypeScript and React/Next.js issues.</li><li>WordPress / Elementor Free layout fixes; Node.js/Express, REST API or database integration issues within scope.</li></ul></div><div><h2>What you receive</h2><ul><li>A targeted code or configuration correction for one agreed issue.</li><li>Verification of the reported behavior after the change.</li><li>A concise explanation of what changed and the test result.</li></ul></div><div><h2>What is outside the package</h2><p>Full redesigns, unrelated bugs, major architecture changes, malware removal or physical iPhone testing.</p></div><div><h2>What we need from you</h2><p>Reproduction steps, expected result, relevant source files, and appropriate access to a safe working environment. Delivery starts after complete requirements.</p></div><div><h2>How we verify completion</h2><p>The agreed reproducible issue is corrected and the targeted checks documented.</p></div></section>
-<section class="rb-detail-bottom"><div><h2>Defined scope. Reviewable results.</h2><p>One included revision within the agreed package. If your project needs more, discuss a separate quote on Upwork before ordering.</p><a class="rb-textlink" href="https://github.com/SintaraAMV/rango-b-bugfix-demo-realistic" target="_blank" rel="noopener">View the Agenda Clara demo on GitHub ↗</a></div><a class="rb-upwork" href="https://www.upwork.com/services/product/development-it-one-reproducible-web-app-bug-fixed-and-tested-2127190348816384162"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="" width="24" height="24">View package on Upwork<span aria-hidden="true">↗</span></a></section></main><main id="deploy" class="rb-wrap rb-detail" hidden="hidden">
-<a class="rb-back" href="#services">← All services</a>
-<section class="rb-detail-hero"><div><p class="rb-kicker">RANGO B / SERVICE 03</p><h1>Deploy Express</h1><p class="rb-intro">Move an existing build from local development to a working, accessible live deployment.</p><div class="rb-detail-price"><strong>USD 59</strong><span>3 days · 1 revision included</span></div><a class="rb-upwork" href="https://www.upwork.com/services/product/development-it-a-node-js-web-app-deployed-and-verified-2127209351609778338"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="" width="24" height="24">View package on Upwork<span aria-hidden="true">↗</span></a></div><div class="rb-detail-photo"><img src="assets/rango-b-v8/f93d29b7ecccf1b2.jpg" alt="" width="1125" height="750"><span>Illustrative photograph</span></div></section>
-<section class="rb-detail-content"><div><h2>When this is a good fit</h2><ul><li>Static HTML/CSS/JavaScript, React/Vite builds and compatible Node.js/Express applications.</li><li>Cloudflare Pages, Workers Static Assets and GitHub-based deployment workflows where suitable.</li></ul></div><div><h2>What you receive</h2><ul><li>One deployment to an agreed compatible hosting destination.</li><li>A live URL and verification of the agreed functionality.</li><li>A short handoff explaining the deployment and configuration.</li></ul></div><div><h2>What is outside the package</h2><p>New app development, hosting fees, complex infrastructure, ongoing maintenance or unsupported hosting. Vercel and Hostinger require separate evaluation.</p></div><div><h2>What we need from you</h2><p>A working source project, build instructions, approved hosting access and any necessary configuration supplied securely. Delivery starts after complete requirements.</p></div><div><h2>How we verify completion</h2><p>The agreed live URL opens and the specified functionality is verified.</p></div></section>
-<section class="rb-detail-bottom"><div><h2>Defined scope. Reviewable results.</h2><p>One included revision within the agreed package. If your project needs more, discuss a separate quote on Upwork before ordering.</p><a class="rb-textlink" href="https://github.com/SintaraAMV/rango-b-deploy-demo" target="_blank" rel="noopener">View the LeadBoard demo on GitHub ↗</a></div><a class="rb-upwork" href="https://www.upwork.com/services/product/development-it-a-node-js-web-app-deployed-and-verified-2127209351609778338"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="" width="24" height="24">View package on Upwork<span aria-hidden="true">↗</span></a></section></main><main id="rescue" class="rb-wrap rb-detail" hidden="hidden">
-<a class="rb-back" href="#services">← All services</a>
-<section class="rb-detail-hero"><div><p class="rb-kicker">RANGO B / SERVICE 04</p><h1>AI App Rescue</h1><p class="rb-intro">If an AI-built app looks complete but a key flow fails, recover that flow without promising an entire rebuild.</p><div class="rb-detail-price"><strong>USD 249</strong><span>5 days · 1 revision included</span></div><a class="rb-upwork" href="https://www.upwork.com/services/product/development-it-a-targeted-recovery-of-your-ai-built-web-app-2128077007904768162"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="" width="24" height="24">View package on Upwork<span aria-hidden="true">↗</span></a></div><div class="rb-detail-photo"><img src="assets/rango-b-v8/0f359701e545a614.jpg" alt="" width="1125" height="750"><span>Illustrative photograph</span></div></section>
-<section class="rb-detail-content"><div><h2>When this is a good fit</h2><ul><li>An existing app with one broken, identifiable user workflow.</li><li>Frontend, API or data-integration defects within a supported stack and defined scope.</li></ul></div><div><h2>What you receive</h2><ul><li>Investigation of the failing workflow and targeted corrections.</li><li>Functional checks of the agreed recovered workflow.</li><li>A summary of the changes and known remaining limitations.</li></ul></div><div><h2>What is outside the package</h2><p>Complete rewrites, multiple unrelated workflows, broad security audits or a guarantee of full production readiness.</p></div><div><h2>What we need from you</h2><p>Source code, a reproducible failing workflow, expected behavior and appropriate access to the relevant environment. Delivery starts after complete requirements.</p></div><div><h2>How we verify completion</h2><p>The agreed workflow is restored and tested against the defined expected behavior.</p></div></section>
-<section class="rb-detail-bottom"><div><h2>Defined scope. Reviewable results.</h2><p>One included revision within the agreed package. If your project needs more, discuss a separate quote on Upwork before ordering.</p><a class="rb-textlink" href="https://github.com/SintaraAMV/rango-b-ai-rescue-demo" target="_blank" rel="noopener">View the OrderDesk demo on GitHub ↗</a></div><a class="rb-upwork" href="https://www.upwork.com/services/product/development-it-a-targeted-recovery-of-your-ai-built-web-app-2128077007904768162"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="" width="24" height="24">View package on Upwork<span aria-hidden="true">↗</span></a></section></main><main id="readiness" class="rb-wrap rb-detail" hidden="hidden">
-<a class="rb-back" href="#services">← All services</a>
-<section class="rb-detail-hero"><div><p class="rb-kicker">RANGO B / SERVICE 05</p><h1>Production Readiness</h1><p class="rb-intro">Before launch, understand what works, what still needs attention and whether the agreed scope is ready to release.</p><div class="rb-detail-price"><strong>USD 299</strong><span>5 days · 1 revision included</span></div><a class="rb-upwork" href="https://www.upwork.com/services/product/development-it-a-production-readiness-review-and-targeted-fixes-for-your-web-app-2128615957434138786"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="" width="24" height="24">View package on Upwork<span aria-hidden="true">↗</span></a></div><div class="rb-detail-photo"><img src="assets/rango-b-v8/5a2992a4e452b3a2.jpg" alt="" width="1125" height="2000" style="object-position:center 73%"><span>Illustrative photograph</span></div></section>
-<section class="rb-detail-content"><div><h2>When this is a good fit</h2><ul><li>An already working web application approaching release.</li><li>A bounded review of functional behavior, release configuration and identifiable risks.</li></ul></div><div><h2>What you receive</h2><ul><li>A review of agreed functionality and relevant release risks.</li><li>One agreed feasible correction and targeted verification.</li><li>A report with GO, CONDITIONAL GO or NO-GO guidance for the reviewed scope.</li></ul></div><div><h2>What is outside the package</h2><p>Comprehensive security, privacy or performance audits, penetration testing, compliance certification or unlimited corrections.</p></div><div><h2>What we need from you</h2><p>A working version of the app, release expectations, agreed review scope and access to the relevant environment. Delivery starts after complete requirements.</p></div><div><h2>How we verify completion</h2><p>A documented review, agreed correction and evidence-based release recommendation within the scoped checks.</p></div></section>
-<section class="rb-detail-bottom"><div><h2>Defined scope. Reviewable results.</h2><p>One included revision within the agreed package. If your project needs more, discuss a separate quote on Upwork before ordering.</p><a class="rb-textlink" href="https://github.com/SintaraAMV/rango-b-production-ready-demo" target="_blank" rel="noopener">View the TeamVault demo on GitHub ↗</a></div><a class="rb-upwork" href="https://www.upwork.com/services/product/development-it-a-production-readiness-review-and-targeted-fixes-for-your-web-app-2128615957434138786"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="" width="24" height="24">View package on Upwork<span aria-hidden="true">↗</span></a></section></main><footer class="rb-carbon" id="site-footer">
+</main><main id="diagnosis" class="rb-wrap rb-detail s10-detail" hidden>
+ <div class="s10-breadcrumb"><a class="rb-back" href="#services">← All services</a><span>Rango B / 01</span></div>
+ <div class="s10-lead">
+ <div class="s10-offer"><p class="s10-label">Technical services by Omar M.</p>
+ <h1>Technical Diagnosis</h1><p class="s10-summary">Find out why one issue keeps happening. Get a written diagnosis, supporting evidence and a repair plan you can hand to a developer.</p>
+ <div class="s10-value"><strong>USD 59</strong><span><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3 days</span><span><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M4 6v6h6M5 12a8 8 0 1 1 1 6"/></svg>1 revision</span></div>
+ <a class="s10-safe" href="#diagnosis-protection"><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="m12 2 8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5l8-3Z"/><path d="m8.5 11.5 2.5 2.5 4.5-5"/></svg><span>Investigation only. Your live site stays untouched.</span></a>
+ <div class="s10-order"><a class="rb-upwork" target="_blank" rel="noopener" href="https://www.upwork.com/services/product/development-it-a-technical-diagnosis-of-one-web-app-issue-2127896764898806477"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="">Get a diagnosis on Upwork<span aria-hidden="true">↗</span></a></div><p class="s10-contract">Contract and payment through Upwork.</p>
+ </div>
+ <article class="tv-report service-report" aria-label="TaskBoard independent demo">
+  <div class="tv-hero">
+   <div class="case-sky" aria-hidden="true"><div class="case-light"></div></div>
+   <div class="tv-edge" aria-hidden="true"></div>
+   <div class="tv-imprint"><b>TaskBoard</b><span>Save investigation</span></div>
+   <h2>Missing <em>note</em></h2>
+   <p>The list shows your edit. Reopen the task and the old note returns.</p>
+  </div>
+  <div class="tv-sheet">
+   <div class="tv-score"><strong>1/2</strong><span>fields saved</span><div class="field-checks"><b>✓ Status</b><b>× Note</b></div></div>
+   <button type="button" class="tv-toggle" aria-expanded="false" aria-controls="diagnosis-notes"><span>Read the diagnosis</span><i aria-hidden="true"></i></button>
+   <div class="tv-notes" id="diagnosis-notes" aria-hidden="true" inert><div><dl><div><dt>Reproduced</dt><dd>After saving, the list displays the edited note from memory. A fresh session retrieves the previous text.</dd></div><div><dt>Cause</dt><dd>The SQLite update writes the task status and skips the note. The investigation used a test copy.</dd></div><div><dt>Repair plan</dt><dd>Save both fields, then reopen the task in a new session and compare the note with the list. This package ends with the diagnosis.</dd></div></dl></div></div>
+   <div class="tv-actions">
+    <button type="button" class="s10-try" aria-haspopup="dialog">Try saving a note <svg width="23" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 10h19M14 3l7 7-7 7"/></svg></button>
+    <a target="_blank" rel="noopener" href="https://github.com/SintaraAMV/rango-b-diagnostic-demo-03/blob/main/server.js#L104-L126" aria-label="GitHub code for TaskBoard (opens in a new tab)">GitHub code <span aria-hidden="true">↗</span></a>
+   </div>
+   <p class="tv-credit">Independent demo</p>
+  </div>
+ </article>
+ </div>
+ <section id="diagnosis-protection" class="s10-safeguards" tabindex="-1">
+ <div class="s10-safety-title"><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="m12 2 8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5l8-3Z"/><path d="m8.5 11.5 2.5 2.5 4.5-5"/></svg><div><p class="s10-label">Client protection</p><h2>You decide what I can inspect.</h2></div></div>
+ <div class="s10-policies"><div><h3>Limit access</h3><p>Start with the steps to reproduce the issue and redacted logs. I’ll ask for read-only access only if the investigation needs it.</p></div><div><h3>Keep your data intact</h3><p>I’ll trace the failure using the agreed evidence or a test copy. This package excludes code changes and writes to your live database.</p></div><div><h3>Decide on the repair</h3><p>The report separates confirmed findings from open questions. You choose who implements the repair and when.</p></div></div>
+ </section>
+ <section class="s10-delivery">
+ <div class="s10-items"><h2>What you receive</h2><ul><li><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Findings supported by the available evidence.</span></li><li><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>A likely or confirmed root cause, with limitations noted.</span></li><li><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>A prioritized repair plan and suggested verification steps.</span></li></ul><p class="s10-time">The 3-day delivery period starts when I receive the complete requirements. One revision within scope is included.</p>
+ <div class="s10-faq"><details><summary>When this is a good fit<svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M12 5v14M5 12h14"/></svg></summary><div><ul><li>A reproducible error, unexpected behavior or a failing integration.</li><li>An issue involving website code, app logic, configuration, logs or data.</li></ul></div></details><details><summary>What we need from you<svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>A description of the issue, expected behavior, reproduction steps, relevant code or logs and permission to inspect the affected environment. Delivery starts after complete requirements.</p></div></details><details><summary>What is outside the package<svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>Implementation, broad audits and guarantees that a cause can be confirmed without sufficient access.</p></div></details><details><summary>How we verify completion<svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>A written diagnosis and actionable next steps, with evidence and any remaining uncertainty.</p></div></details></div></div>
+ <div class="s10-case"><p class="s10-label"><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M6 3h10l4 4v14H4V3h2ZM15 3v5h5M8 12h8M8 16h6"/></svg>Example deliverable · Diagnostic report</p><h2>A diagnosis you can act on</h2>
+ <p>TaskBoard displays the edited note from memory. A fresh read retrieves the old value from storage. The repair plan tells the developer where to make the change and how to confirm it worked.</p><div class="s10-note"><b>Finding</b><span>The save action updates the status in SQLite. It skips the note.</span><b>Next test</b><span>Save an edited note, start a new session and check that the new text is still there.</span></div>
+ <a href="https://github.com/SintaraAMV/rango-b-diagnostic-demo-03" target="_blank" rel="noopener">View TaskBoard on GitHub ↗</a></div>
+ </section>
+ <section class="s10-end"><div><h2>Technical Diagnosis</h2><p>USD 59 · 3 days · One revision within scope</p><p class="s10-terms">The written diagnosis includes a repair plan. I’ll quote implementation separately if you request it. <a href="https://support.upwork.com/hc/en-us/articles/4417282658963-Project-Catalog-contract-workroom" target="_blank" rel="noopener">How Upwork orders work ↗</a></p></div><a class="rb-upwork" target="_blank" rel="noopener" href="https://www.upwork.com/services/product/development-it-a-technical-diagnosis-of-one-web-app-issue-2127896764898806477"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="">Get a diagnosis on Upwork<span aria-hidden="true">↗</span></a></section>
+ <dialog class="lab" aria-labelledby="lab-diagnosis" data-kind="diagnosis">
+ <form method="dialog"><button aria-label="Close simulation" class="lab-close">×</button></form>
+ <p class="s10-label">TaskBoard · Interactive simulation</p>
+ <h2 id="lab-diagnosis">Reopen a task after saving</h2><p>Pick a new note and save it. Then reopen the task to see what the app actually stored.</p>
+ <div class="lab-card"><b>Task 04 · Review proposal</b>
+ <label for="new-note">Note</label><select id="new-note"><option>Waiting for approval</option><option>Approved for release</option></select>
+ <div class="lab-pair"><button data-action="save">Save note</button><button data-action="reopen" disabled>Reopen task</button></div>
+ </div>
+ <div class="lab-output" role="status" aria-live="polite">Last stored note: “Draft ready”.</div>
+ <div class="lab-foot"><small>Local simulation with sample data. Nothing is sent or published.</small><button class="lab-reset" data-action="reset">Reset</button></div>
+ </dialog>
+ </main><main id="bugfix" class="rb-wrap rb-detail s10-detail" hidden>
+ <div class="s10-breadcrumb"><a class="rb-back" href="#services">← All services</a><span>Rango B / 02</span></div>
+ <div class="s10-lead">
+ <div class="s10-offer"><p class="s10-label">Technical services by Omar M.</p>
+ <h1>Bugfix Express</h1><p class="s10-summary">Fix one reproducible bug and see the same steps tested before and after the change. You get the fix and a record of the checks.</p>
+ <div class="s10-value"><strong>USD 99</strong><span><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3 days</span><span><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M4 6v6h6M5 12a8 8 0 1 1 1 6"/></svg>1 revision</span></div>
+ <a class="s10-safe" href="#bugfix-protection"><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="m12 2 8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5l8-3Z"/><path d="m8.5 11.5 2.5 2.5 4.5-5"/></svg><span>You approve the fix before it goes live.</span></a>
+ <div class="s10-order"><a class="rb-upwork" target="_blank" rel="noopener" href="https://www.upwork.com/services/product/development-it-one-reproducible-web-app-bug-fixed-and-tested-2127190348816384162"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="">View bug fix on Upwork<span aria-hidden="true">↗</span></a></div><p class="s10-contract">Contract and payment through Upwork.</p>
+ </div>
+ <article class="tv-report service-report" aria-label="Agenda Clara independent demo">
+  <div class="tv-hero">
+   <div class="case-sky" aria-hidden="true"><div class="case-light"></div></div>
+   <div class="tv-edge" aria-hidden="true"></div>
+   <div class="tv-imprint"><b>Agenda Clara</b><span>Booking repair</span></div>
+   <h2>Fix <em>verified</em></h2>
+   <p>Saving a note from an older tab now keeps the booking cancelled.</p>
+  </div>
+  <div class="tv-sheet">
+   <div class="tv-score"><div class="old-booking"><small>Before</small><s>Confirmed</s></div><svg class="change-arrow" viewBox="0 0 92 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 8H89M82 1l7 7-7 7"/></svg><div class="new-booking"><small>After</small><b>Cancelled</b></div></div>
+   <button type="button" class="tv-toggle" aria-expanded="false" aria-controls="bugfix-notes"><span>See how the fix was tested</span><i aria-hidden="true"></i></button>
+   <div class="tv-notes" id="bugfix-notes" aria-hidden="true" inert><div><dl><div><dt>Before the fix</dt><dd>After a cancellation, saving a note from an older tab restored the outdated “Confirmed” status.</dd></div><div><dt>What changed</dt><dd>The note edit now updates just the note. It leaves the latest booking status in place.</dd></div><div><dt>Verification</dt><dd>A two-tab browser test checked the result after a reload. The API test reopened the database and confirmed the cancellation persisted.</dd></div></dl></div></div>
+   <div class="tv-actions">
+    <button type="button" class="s10-try" aria-haspopup="dialog">Test the fix <svg width="23" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 10h19M14 3l7 7-7 7"/></svg></button>
+    <a target="_blank" rel="noopener" href="https://github.com/SintaraAMV/rango-b-bugfix-demo-realistic#pruebas-y-evidencia" aria-label="GitHub tests for Agenda Clara (opens in a new tab)">GitHub tests <span aria-hidden="true">↗</span></a>
+   </div>
+   <p class="tv-credit">Independent demo</p>
+  </div>
+ </article>
+ </div>
+ <section id="bugfix-protection" class="s10-safeguards" tabindex="-1">
+ <div class="s10-safety-title"><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="m12 2 8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5l8-3Z"/><path d="m8.5 11.5 2.5 2.5 4.5-5"/></svg><div><p class="s10-label">Client protection</p><h2>One bug. A change you can review.</h2></div></div>
+ <div class="s10-policies"><div><h3>Agree on the failure</h3><p>We confirm how to trigger the bug and what should happen instead. That gives us a clear test for accepting the repair.</p></div><div><h3>Isolate the change</h3><p>I’ll work on a branch or test copy, keep unrelated code out of the fix and request approval before changing the live site.</p></div><div><h3>Check nearby behavior</h3><p>I’ll repeat the original steps and check the related behavior we agreed on. You receive the results and any remaining limits.</p></div></div>
+ </section>
+ <section class="s10-delivery">
+ <div class="s10-items"><h2>What you receive</h2><ul><li><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>A targeted code or configuration correction for one agreed issue.</span></li><li><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Verification of the reported behavior after the change.</span></li><li><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>A concise explanation of what changed and the test result.</span></li></ul><p class="s10-time">The 3-day delivery period starts when I receive the complete requirements. One revision within scope is included.</p>
+ <div class="s10-faq"><details><summary>When this is a good fit<svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M12 5v14M5 12h14"/></svg></summary><div><ul><li>HTML/CSS layout, responsive behavior, JavaScript/TypeScript and React/Next.js issues.</li><li>WordPress / Elementor Free layout fixes; Node.js/Express, REST API or database integration issues within scope.</li></ul></div></details><details><summary>What we need from you<svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>Reproduction steps, expected result, relevant source files, and appropriate access to a safe working environment. Delivery starts after complete requirements.</p></div></details><details><summary>What is outside the package<svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>Full redesigns, unrelated bugs, major architecture changes, malware removal or physical iPhone testing.</p></div></details><details><summary>How we verify completion<svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>The agreed reproducible issue is corrected and the targeted checks documented.</p></div></details></div></div>
+ <div class="s10-case"><p class="s10-label"><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M6 3h10l4 4v14H4V3h2ZM15 3v5h5M8 12h8M8 16h6"/></svg>Example deliverable · Regression check</p><h2>See the booking before and after</h2>
+ <p>Compare the booking status after the same note edit. These are screenshots from the Agenda Clara demo.</p><div class="s10-images"><button class="s10-enlarge" type="button" aria-label="Enlarge Before the fix"><img loading="lazy" src="assets/rango-b-v8/7137867afd2bd4fd.png" alt="Before the fix"><span>Before the fix<svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M12 5v14M5 12h14"/></svg></span></button><button class="s10-enlarge" type="button" aria-label="Enlarge After the fix"><img loading="lazy" src="assets/rango-b-v8/8b27126f5eacc0ab.png" alt="After the fix"><span>After the fix<svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M12 5v14M5 12h14"/></svg></span></button></div>
+ <a href="https://github.com/SintaraAMV/rango-b-bugfix-demo-realistic" target="_blank" rel="noopener">View Agenda Clara on GitHub ↗</a></div>
+ </section>
+ <section class="s10-end"><div><h2>Bugfix Express</h2><p>USD 99 · 3 days · One revision within scope</p><p class="s10-terms">The fixed price covers one agreed bug. You decide whether to commission any other repairs. <a href="https://support.upwork.com/hc/en-us/articles/4417282658963-Project-Catalog-contract-workroom" target="_blank" rel="noopener">How Upwork orders work ↗</a></p></div><a class="rb-upwork" target="_blank" rel="noopener" href="https://www.upwork.com/services/product/development-it-one-reproducible-web-app-bug-fixed-and-tested-2127190348816384162"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="">View bug fix on Upwork<span aria-hidden="true">↗</span></a></section>
+ <dialog class="lab" aria-labelledby="lab-bugfix" data-kind="bugfix">
+ <form method="dialog"><button aria-label="Close simulation" class="lab-close">×</button></form>
+ <p class="s10-label">Agenda Clara · Interactive simulation</p>
+ <h2 id="lab-bugfix">Can a note undo a cancellation?</h2><p>A booking was cancelled in one tab. Another tab still shows the old status. Try saving a note from that older tab.</p>
+ <div class="lab-card"><b>Booking 07 · 10 AM</b>
+ <dl><div><dt>Current status</dt><dd>Cancelled</dd></div><div><dt>Older tab</dt><dd>Confirmed</dd></div></dl>
+ <label for="booking-note">New note in the older tab</label>
+ <select id="booking-note"><option>Customer called</option><option>Follow up tomorrow</option></select>
+ <button data-action="booking">Save note in both versions</button></div>
+ <div class="lab-output" role="status" aria-live="polite">Compare the original logic with the corrected version.</div>
+ <div class="lab-foot"><small>Local simulation with sample data. Nothing is sent or published.</small><button class="lab-reset" data-action="reset">Reset</button></div>
+ </dialog>
+ </main><main id="deploy" class="rb-wrap rb-detail s10-detail" hidden>
+ <div class="s10-breadcrumb"><a class="rb-back" href="#services">← All services</a><span>Rango B / 03</span></div>
+ <div class="s10-lead">
+ <div class="s10-offer"><p class="s10-label">Technical services by Omar M.</p>
+ <h1>Deploy Express</h1><p class="s10-summary">Take an existing website or app live on a compatible host. You receive a working URL, a record of the checks and instructions for the next deployment.</p>
+ <div class="s10-value"><strong>USD 59</strong><span><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3 days</span><span><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M4 6v6h6M5 12a8 8 0 1 1 1 6"/></svg>1 revision</span></div>
+ <a class="s10-safe" href="#deploy-protection"><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="m12 2 8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5l8-3Z"/><path d="m8.5 11.5 2.5 2.5 4.5-5"/></svg><span>You approve the host and the release before publication.</span></a>
+ <div class="s10-order"><a class="rb-upwork" target="_blank" rel="noopener" href="https://www.upwork.com/services/product/development-it-a-node-js-web-app-deployed-and-verified-2127209351609778338"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="">View deployment on Upwork<span aria-hidden="true">↗</span></a></div><p class="s10-contract">Contract and payment through Upwork.</p>
+ </div>
+ <article class="tv-report service-report" aria-label="LeadBoard independent demo">
+  <div class="tv-hero">
+   <div class="case-sky" aria-hidden="true"><div class="case-light"></div></div>
+   <div class="tv-edge" aria-hidden="true"></div>
+   <div class="tv-imprint"><b>LeadBoard</b><span>Deployment check</span></div>
+   <h2>Filter <em>verified</em></h2>
+   <p>The dashboard loads. Choose “Qualified” to check which leads stay on screen.</p>
+  </div>
+  <div class="tv-sheet">
+   <div class="tv-score"><strong>2/4</strong><span>sample leads qualify</span><div class="lead-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+   <button type="button" class="tv-toggle" aria-expanded="false" aria-controls="deploy-notes"><span>Read the launch checks</span><i aria-hidden="true"></i></button>
+   <div class="tv-notes" id="deploy-notes" aria-hidden="true" inert><div><dl><div><dt>Launch</dt><dd>Start the Node.js and Express app, check /health and open the dashboard in a browser.</dd></div><div><dt>Feature check</dt><dd>Compare the list with /api/leads. In this example, only Riley and Jordan should remain when you choose “Qualified”.</dd></div><div><dt>Handoff</dt><dd>Record the URL and the steps to repeat the check. This demo uses in-memory sample leads. The static build shown below is a separate deployment.</dd></div></dl></div></div>
+   <div class="tv-actions">
+    <button type="button" class="s10-try" aria-haspopup="dialog">Test the filter <svg width="23" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 10h19M14 3l7 7-7 7"/></svg></button>
+    <a target="_blank" rel="noopener" href="https://github.com/SintaraAMV/rango-b-deploy-demo#endpoints" aria-label="GitHub docs for LeadBoard (opens in a new tab)">GitHub docs <span aria-hidden="true">↗</span></a>
+   </div>
+   <p class="tv-credit">Independent demo</p>
+  </div>
+ </article>
+ </div>
+ <section id="deploy-protection" class="s10-safeguards" tabindex="-1">
+ <div class="s10-safety-title"><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="m12 2 8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5l8-3Z"/><path d="m8.5 11.5 2.5 2.5 4.5-5"/></svg><div><p class="s10-label">Client protection</p><h2>You choose what goes live and where.</h2></div></div>
+ <div class="s10-policies"><div><h3>Confirm the destination</h3><p>We agree on the host, build and target URL before deployment. Your hosting account and domain stay under your control.</p></div><div><h3>Restrict publishing access</h3><p>I’ll request access to the project being deployed. Domain or DNS changes require separate approval before I make them.</p></div><div><h3>Verify the handoff</h3><p>I’ll open the agreed URL and check the selected feature after deployment. You receive the verification steps and notes on how to deploy again.</p></div></div>
+ </section>
+ <section class="s10-delivery">
+ <div class="s10-items"><h2>What you receive</h2><ul><li><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>One deployment to an agreed compatible hosting destination.</span></li><li><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>A live URL and verification of the agreed functionality.</span></li><li><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>A short handoff explaining the deployment and configuration.</span></li></ul><p class="s10-time">The 3-day delivery period starts when I receive the complete requirements. One revision within scope is included.</p>
+ <div class="s10-faq"><details><summary>When this is a good fit<svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M12 5v14M5 12h14"/></svg></summary><div><ul><li>Static HTML/CSS/JavaScript, React/Vite builds and compatible Node.js/Express applications.</li><li>Cloudflare Pages, Workers Static Assets and GitHub-based deployment workflows where suitable.</li></ul></div></details><details><summary>What we need from you<svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>A working source project, build instructions, approved hosting access and any necessary configuration supplied securely. Delivery starts after complete requirements.</p></div></details><details><summary>What is outside the package<svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>New app development, hosting fees, complex infrastructure, ongoing maintenance or unsupported hosting. Vercel and Hostinger require separate evaluation.</p></div></details><details><summary>How we verify completion<svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>The agreed live URL opens and the specified functionality is verified.</p></div></details></div></div>
+ <div class="s10-case"><p class="s10-label"><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M6 3h10l4 4v14H4V3h2ZM15 3v5h5M8 12h8M8 16h6"/></svg>Example deliverable · Browser report</p><h2>A second deployment example</h2>
+ <p>This separate LeadBoard demo used a static Vite build on Cloudflare Pages. Its browser report records three passing checks.</p><div class="s10-images"><button class="s10-enlarge" type="button" aria-label="Enlarge Deployment"><img loading="lazy" src="assets/rango-b-v8/31e65f21f0e17d5e.png" alt="Deployment"><span>Deployment<svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M12 5v14M5 12h14"/></svg></span></button><button class="s10-enlarge" type="button" aria-label="Enlarge Browser tests"><img loading="lazy" src="assets/rango-b-v8/fbbb6705abfb33a2.png" alt="Browser tests"><span>Browser tests<svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M12 5v14M5 12h14"/></svg></span></button></div>
+ <a href="https://github.com/SintaraAMV/rango-b-deploy-demo" target="_blank" rel="noopener">View LeadBoard on GitHub ↗</a></div>
+ </section>
+ <section class="s10-end"><div><h2>Deploy Express</h2><p>USD 59 · 3 days · One revision within scope</p><p class="s10-terms">The package covers one agreed deployment. Confirm any hosting or domain charges with your provider before you order. <a href="https://support.upwork.com/hc/en-us/articles/4417282658963-Project-Catalog-contract-workroom" target="_blank" rel="noopener">How Upwork orders work ↗</a></p></div><a class="rb-upwork" target="_blank" rel="noopener" href="https://www.upwork.com/services/product/development-it-a-node-js-web-app-deployed-and-verified-2127209351609778338"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="">View deployment on Upwork<span aria-hidden="true">↗</span></a></section>
+ <dialog class="lab" aria-labelledby="lab-deploy" data-kind="deploy">
+ <form method="dialog"><button aria-label="Close simulation" class="lab-close">×</button></form>
+ <p class="s10-label">LeadBoard · Interactive simulation</p>
+ <h2 id="lab-deploy">Check a live feature</h2><p>After the dashboard loads, test whether the lead filter works. Select Qualified, then check the list.</p>
+ <div class="lab-card"><b>LeadBoard · Sample leads</b><label for="filter-status">Show leads</label><select id="filter-status"><option>All</option><option>New</option><option>Qualified</option></select>
+ <dl id="leads"><div><dt>Avery</dt><dd>New</dd></div><div><dt>Riley</dt><dd>Qualified</dd></div><div><dt>Morgan</dt><dd>New</dd></div><div><dt>Jordan</dt><dd>Qualified</dd></div></dl>
+ <button data-action="filter">Check the list</button></div>
+ <div class="lab-output" role="status" aria-live="polite">Start with all four sample leads.</div>
+ <div class="lab-foot"><small>Local simulation with sample data. Nothing is sent or published.</small><button class="lab-reset" data-action="reset">Reset</button></div>
+ </dialog>
+ </main><main id="rescue" class="rb-wrap rb-detail s10-detail" hidden>
+ <div class="s10-breadcrumb"><a class="rb-back" href="#services">← All services</a><span>Rango B / 04</span></div>
+ <div class="s10-lead">
+ <div class="s10-offer"><p class="s10-label">Technical services by Omar M.</p>
+ <h1>AI App Rescue</h1><p class="s10-summary">Recover one broken workflow in an AI-built web app. You get a focused correction and a step-by-step check of the affected flow.</p>
+ <div class="s10-value"><strong>USD 249</strong><span><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 days</span><span><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M4 6v6h6M5 12a8 8 0 1 1 1 6"/></svg>1 revision</span></div>
+ <a class="s10-safe" href="#rescue-protection"><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="m12 2 8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5l8-3Z"/><path d="m8.5 11.5 2.5 2.5 4.5-5"/></svg><span>We test the affected workflow on sample data first.</span></a>
+ <div class="s10-order"><a class="rb-upwork" target="_blank" rel="noopener" href="https://www.upwork.com/services/product/development-it-a-targeted-recovery-of-your-ai-built-web-app-2128077007904768162"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="">View app rescue on Upwork<span aria-hidden="true">↗</span></a></div><p class="s10-contract">Contract and payment through Upwork.</p>
+ </div>
+ <article class="tv-report service-report" aria-label="OrderDesk independent demo">
+  <div class="tv-hero">
+   <div class="case-sky" aria-hidden="true"><div class="case-light"></div></div>
+   <div class="tv-edge" aria-hidden="true"></div>
+   <div class="tv-imprint"><b>OrderDesk</b><span>Order recovery</span></div>
+   <h2>Totals <em>in sync</em></h2>
+   <p>Editing an order now updates its item count and total in both views.</p>
+  </div>
+  <div class="tv-sheet">
+   <div class="tv-score"><strong>13/13</strong><span>local checks passed</span><div class="tv-ticks" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i></div></div>
+   <button type="button" class="tv-toggle" aria-expanded="false" aria-controls="rescue-notes"><span>Read the recovery notes</span><i aria-hidden="true"></i></button>
+   <div class="tv-notes" id="rescue-notes" aria-hidden="true" inert><div><dl><div><dt>Broken flow</dt><dd>Editing the items left an outdated summary. A valid status change could then fail.</dd></div><div><dt>Correction</dt><dd>The server recalculates the quantity and total from the items. Editing a note also preserves newer status changes.</dd></div><div><dt>Verification</dt><dd>All 13 local checks passed with sample data and a temporary SQLite adapter. Both views of order OD-1007 showed 31 items and a total of 173.90.</dd></div></dl></div></div>
+   <div class="tv-actions">
+    <button type="button" class="s10-try" aria-haspopup="dialog">Edit an order <svg width="23" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 10h19M14 3l7 7-7 7"/></svg></button>
+    <a target="_blank" rel="noopener" href="https://github.com/SintaraAMV/rango-b-ai-rescue-demo/blob/main/docs/RESCUE-CLOSURE.md" aria-label="GitHub report for OrderDesk (opens in a new tab)">GitHub report <span aria-hidden="true">↗</span></a>
+   </div>
+   <p class="tv-credit">Independent demo</p>
+  </div>
+ </article>
+ </div>
+ <section id="rescue-protection" class="s10-safeguards" tabindex="-1">
+ <div class="s10-safety-title"><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="m12 2 8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5l8-3Z"/><path d="m8.5 11.5 2.5 2.5 4.5-5"/></svg><div><p class="s10-label">Client protection</p><h2>Protect the records behind each action.</h2></div></div>
+ <div class="s10-policies"><div><h3>Define the workflow</h3><p>We identify the starting action, the expected result and the records involved. The repair stays within that sequence.</p></div><div><h3>Use a safe test copy</h3><p>I’ll reproduce the problem on a test copy with sample or sanitized data. Any change to live records needs separate authorization.</p></div><div><h3>Check the stored result</h3><p>I’ll repeat the flow and verify that related values still agree after a reload. I’ll flag wider issues for a separate decision.</p></div></div>
+ </section>
+ <section class="s10-delivery">
+ <div class="s10-items"><h2>What you receive</h2><ul><li><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Investigation of the failing workflow and targeted corrections.</span></li><li><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Functional checks of the agreed recovered workflow.</span></li><li><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>A summary of the changes and known remaining limitations.</span></li></ul><p class="s10-time">The 5-day delivery period starts when I receive the complete requirements. One revision within scope is included.</p>
+ <div class="s10-faq"><details><summary>When this is a good fit<svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M12 5v14M5 12h14"/></svg></summary><div><ul><li>An existing app with one broken, identifiable user workflow.</li><li>Frontend, API or data-integration defects within a supported stack and defined scope.</li></ul></div></details><details><summary>What we need from you<svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>Source code, a reproducible failing workflow, expected behavior and appropriate access to the relevant environment. Delivery starts after complete requirements.</p></div></details><details><summary>What is outside the package<svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>Complete rewrites, multiple unrelated workflows, broad security audits or a guarantee of full production readiness.</p></div></details><details><summary>How we verify completion<svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>The agreed workflow is restored and tested against the defined expected behavior.</p></div></details></div></div>
+ <div class="s10-case"><p class="s10-label"><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M6 3h10l4 4v14H4V3h2ZM15 3v5h5M8 12h8M8 16h6"/></svg>Example deliverable · Workflow test</p><h2>Follow one order through recovery</h2>
+ <p>The edited order now displays the same quantity and total in the list and detail views. A later note edit preserves the confirmed status.</p><div class="s10-note"><b>Order</b><span>OD-1007</span><b>List view</b><span>31 items · 173.90</span><b>Detail view</b><span>31 items · 173.90</span></div>
+ <a href="https://github.com/SintaraAMV/rango-b-ai-rescue-demo" target="_blank" rel="noopener">View OrderDesk on GitHub ↗</a></div>
+ </section>
+ <section class="s10-end"><div><h2>AI App Rescue</h2><p>USD 249 · 5 days · One revision within scope</p><p class="s10-terms">The price covers the selected workflow. If another flow needs repair, you can review a separate quote first. <a href="https://support.upwork.com/hc/en-us/articles/4417282658963-Project-Catalog-contract-workroom" target="_blank" rel="noopener">How Upwork orders work ↗</a></p></div><a class="rb-upwork" target="_blank" rel="noopener" href="https://www.upwork.com/services/product/development-it-a-targeted-recovery-of-your-ai-built-web-app-2128077007904768162"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="">View app rescue on Upwork<span aria-hidden="true">↗</span></a></section>
+ <dialog class="lab" aria-labelledby="lab-rescue" data-kind="rescue">
+ <form method="dialog"><button aria-label="Close simulation" class="lab-close">×</button></form>
+ <p class="s10-label">OrderDesk · Interactive simulation</p>
+ <h2 id="lab-rescue">What happens when an order changes?</h2><p>Change the quantity on this sample order. Compare the old summary with the one calculated from the updated items.</p>
+ <div class="lab-card"><b>Sample order · Two items</b>
+ <dl><div><dt>Notebook</dt><dd>1 × USD 8</dd></div><div><dt>Pen</dt><dd>USD 2 each</dd></div></dl>
+ <label for="pen-count">Number of pens</label><select id="pen-count"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+ <button data-action="order">Update quantity</button></div>
+ <div class="lab-output" role="status" aria-live="polite">The order starts at USD 10 for one notebook and one pen.</div>
+ <div class="lab-foot"><small>Local simulation with sample data. Nothing is sent or published.</small><button class="lab-reset" data-action="reset">Reset</button></div>
+ </dialog>
+ </main><main id="readiness" class="rb-wrap rb-detail s10-detail" hidden>
+ <div class="s10-breadcrumb"><a class="rb-back" href="#services">← All services</a><span>Rango B / 05</span></div>
+ <div class="s10-lead">
+ <div class="s10-offer"><p class="s10-label">Technical services by Omar M.</p>
+ <h1>Production Readiness</h1><p class="s10-summary">Decide whether to release a working web app. Get a prioritized risk review, one agreed feasible fix and a written launch recommendation.</p>
+ <div class="s10-value"><strong>USD 299</strong><span><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 days</span><span><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M4 6v6h6M5 12a8 8 0 1 1 1 6"/></svg>1 revision</span></div>
+ <a class="s10-safe" href="#readiness-protection"><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="m12 2 8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5l8-3Z"/><path d="m8.5 11.5 2.5 2.5 4.5-5"/></svg><span>You make the release decision. This review does not publish your app.</span></a>
+ <div class="s10-order"><a class="rb-upwork" target="_blank" rel="noopener" href="https://www.upwork.com/services/product/development-it-a-production-readiness-review-and-targeted-fixes-for-your-web-app-2128615957434138786"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="">View release review on Upwork<span aria-hidden="true">↗</span></a></div><p class="s10-contract">Contract and payment through Upwork.</p>
+ </div>
+ <article class="tv-report" aria-label="TeamVault independent demo">
+ <div class="tv-hero">
+  <div class="tv-sky" aria-hidden="true">
+   <img src="assets/black-hole-original.webp" width="1920" height="1080" alt="">
+   <svg class="tv-plasma" viewBox="0 0 1920 1080" fill="none" stroke-linecap="round">
+    <g class="tv-halo">
+     <path class="tv-current" pathLength="100" d="M32 939C430 799 796 636 1130 540S1655 343 1920 272" stroke="#ffb967" stroke-width="50"/>
+     <path class="tv-current tv-orbit" pathLength="100" d="M1476 368C1374 193 1226 108 1062 133S759 337 704 586" stroke="#ff9d4c" stroke-width="32"/>
+     <path class="tv-current tv-arc" pathLength="100" d="M937 723C1119 874 1322 823 1426 626" stroke="#ff5f1b" stroke-width="27"/>
+    </g>
+    <g class="tv-tracks">
+     <path class="tv-current tv-orbit" pathLength="100" d="M68 935C414 800 769 688 1165 539S1666 348 1920 267" stroke="#ffffed" stroke-width="5"/>
+     <path class="tv-current" pathLength="100" d="M70 983C422 829 774 721 1181 557S1670 373 1920 292" stroke="#ffdca1" stroke-width="4"/>
+     <path class="tv-current tv-arc" pathLength="100" d="M35 1010C426 875 779 756 1200 573S1702 395 1920 305" stroke="#f39555" stroke-width="3"/>
+     <path class="tv-current" pathLength="100" d="M1450 362C1317 171 1232 149 1101 163S807 290 752 568" stroke="#ffde8d" stroke-width="6"/>
+     <path class="tv-current tv-orbit" pathLength="100" d="M964 745C1094 830 1273 848 1390 669" stroke="#ffb056" stroke-width="5"/>
+    </g>
+   </svg>
+  </div>
+  <div class="tv-edge" aria-hidden="true"></div>
+  <div class="tv-imprint"><b>TeamVault</b><span>Release review</span></div>
+  <h2>Conditional <em>GO</em></h2>
+  <p>Before launch, verify the encrypted connection to the production database.</p>
+ </div>
+ <div class="tv-sheet">
+  <div class="tv-score"><strong>18/18</strong><span>local regression checks passed</span><div class="tv-ticks" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i></div></div>
+  <button type="button" class="tv-toggle" aria-expanded="false" aria-controls="tv-notes"><span>Read the test notes</span><i aria-hidden="true"></i></button>
+  <div class="tv-notes" id="tv-notes" aria-hidden="true" inert><div>
+   <dl>
+    <div><dt>Verified locally</dt><dd>All 18 regression checks passed. The review covered access to private notes, restoring a backup and rolling back to the previous release.</dd></div>
+    <div><dt>Still pending</dt><dd>Verify the encrypted connection to the production database on the approved host. Until then, keep the release on hold.</dd></div>
+   </dl>
+  </div></div>
+  <div class="tv-actions">
+   <button type="button" class="s10-try" aria-haspopup="dialog">Review the release <svg width="23" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 10h19M14 3l7 7-7 7"/></svg></button>
+   <a target="_blank" rel="noopener" href="https://github.com/SintaraAMV/rango-b-production-ready-demo/blob/main/docs/DELIVERY.md" aria-label="GitHub report for TeamVault (opens in a new tab)">GitHub report <span aria-hidden="true">↗</span></a>
+  </div>
+  <p class="tv-credit">Independent demo</p>
+ </div>
+</article>
+
+ </div>
+ <section id="readiness-protection" class="s10-safeguards" tabindex="-1">
+ <div class="s10-safety-title"><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="m12 2 8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5l8-3Z"/><path d="m8.5 11.5 2.5 2.5 4.5-5"/></svg><div><p class="s10-label">Client protection</p><h2>A release decision with explicit limits.</h2></div></div>
+ <div class="s10-policies"><div><h3>Set the review boundary</h3><p>We agree on the release candidate, critical checks and environment. A focused review excludes a comprehensive security audit.</p></div><div><h3>Approve one correction</h3><p>I’ll explain the risk and agree on one feasible fix with you before making it. Additional work requires a separate scope.</p></div><div><h3>Keep launch authority</h3><p>The report lists passed checks, unresolved risks and conditions for release. You decide whether to deploy and who can do so.</p></div></div>
+ </section>
+ <section class="s10-delivery">
+ <div class="s10-items"><h2>What you receive</h2><ul><li><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>A review of agreed functionality and relevant release risks.</span></li><li><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>One agreed feasible correction and targeted verification.</span></li><li><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>A report with GO, CONDITIONAL GO or NO-GO guidance for the reviewed scope.</span></li></ul><p class="s10-time">The 5-day delivery period starts when I receive the complete requirements. One revision within scope is included.</p>
+ <div class="s10-faq"><details><summary>When this is a good fit<svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M12 5v14M5 12h14"/></svg></summary><div><ul><li>An already working web application approaching release.</li><li>A bounded review of functional behavior, release configuration and identifiable risks.</li></ul></div></details><details><summary>What we need from you<svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>A working version of the app, release expectations, agreed review scope and access to the relevant environment. Delivery starts after complete requirements.</p></div></details><details><summary>What is outside the package<svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>Comprehensive security, privacy or performance audits, penetration testing, compliance certification or unlimited corrections.</p></div></details><details><summary>How we verify completion<svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M12 5v14M5 12h14"/></svg></summary><div><p>A documented review, agreed correction and evidence-based release recommendation within the scoped checks.</p></div></details></div></div>
+ <div class="s10-case"><p class="s10-label"><svg aria-hidden="true" class="s10-icon" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" fill="none"><path d="M6 3h10l4 4v14H4V3h2ZM15 3v5h5M8 12h8M8 16h6"/></svg>Example deliverable · Release decision</p><h2>A decision with a clear next step</h2>
+ <p>TeamVault received a conditional GO. The next check is to confirm that the deployed app connects securely to the managed database on the selected host.</p><div class="s10-note"><b>Verified</b><span>18 regression checks, backup recovery and rollback.</span><b>Pending</b><span>Verify the connection to the final database provider before public release.</span></div>
+ <a href="https://github.com/SintaraAMV/rango-b-production-ready-demo" target="_blank" rel="noopener">View TeamVault on GitHub ↗</a></div>
+ </section>
+ <section class="s10-end"><div><h2>Production Readiness</h2><p>USD 299 · 5 days · One revision within scope</p><p class="s10-terms">This review includes one agreed, feasible correction. Deployment and further repairs require a separate agreement. <a href="https://support.upwork.com/hc/en-us/articles/4417282658963-Project-Catalog-contract-workroom" target="_blank" rel="noopener">How Upwork orders work ↗</a></p></div><a class="rb-upwork" target="_blank" rel="noopener" href="https://www.upwork.com/services/product/development-it-a-production-readiness-review-and-targeted-fixes-for-your-web-app-2128615957434138786"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="">View release review on Upwork<span aria-hidden="true">↗</span></a></section>
+ <dialog class="lab" aria-labelledby="lab-readiness" data-kind="readiness">
+ <form method="dialog"><button aria-label="Close simulation" class="lab-close">×</button></form>
+ <p class="s10-label">TeamVault · Interactive simulation</p>
+ <h2 id="lab-readiness">Would you approve this release?</h2><p>The local tests passed. A secure connection to the final database provider has yet to be verified. Choose your recommendation.</p>
+ <div class="lab-card"><b>TeamVault · Release review</b>
+ <dl><div><dt>Local checks</dt><dd>18 / 18</dd></div><div><dt>Restore and rollback</dt><dd>Passed</dd></div><div><dt>Provider test</dt><dd>Pending</dd></div></dl>
+ <div class="lab-pair"><button data-action="launch">Launch now</button><button data-action="wait">Wait for the test</button></div></div>
+ <div class="lab-output" role="status" aria-live="polite">Your choice only changes this example.</div>
+ <div class="lab-foot"><small>Local simulation with sample data. Nothing is sent or published.</small><button class="lab-reset" data-action="reset">Reset</button></div>
+ </dialog>
+ </main><footer class="rb-carbon" id="site-footer">
 <div class="rb-wrap rb-carbon-inner">
 <div class="rb-carbon-top">
 <div class="rb-carbon-message">
@@ -1182,23 +2205,29 @@ article:is(:hover,:focus-within) .shot span:last-child{opacity:1}
 </div>
 <nav class="rb-carbon-links" aria-label="Services and links">
 <div><h3>Services</h3><a href="#diagnosis">Technical Diagnosis</a><a href="#bugfix">Bugfix Express</a><a href="#deploy">Deploy Express</a><a href="#rescue">AI App Rescue</a><a href="#readiness">Production Readiness</a></div>
-<div><h3>Sintara</h3><a href="https://sintara-studios.com/projects.html">Projects</a><a href="https://github.com/SintaraAMV/rango-b-hub">GitHub ↗</a><a href="https://www.upwork.com/freelancers/omarm116">Upwork ↗</a></div>
+<div><h3>Sintara</h3><a href="projects.html">Projects</a><a href="https://github.com/SintaraAMV/rango-b-hub">GitHub ↗</a><a href="https://www.upwork.com/freelancers/omarm116">Upwork ↗</a></div>
 </nav>
 </div>
-<div class="rb-carbon-bottom"><a class="wordmark" href="https://sintara-studios.com/">SINTARA</a><div class="rb-carbon-platforms" role="group" aria-label="Sintara profiles"><a href="https://github.com/SintaraAMV/rango-b-hub" target="_blank" rel="noopener"><img src="assets/rango-b-v8/84c95e1c4474eb67.svg" alt="">GitHub ↗</a><a href="https://www.upwork.com/freelancers/omarm116" target="_blank" rel="noopener"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="">Upwork ↗</a></div><small>© <span id="year">2026</span> Sintara Studios</small></div>
+<div class="rb-carbon-bottom"><a class="wordmark" href="index.html">SINTARA</a><div class="rb-carbon-platforms" role="group" aria-label="Sintara profiles"><a href="https://github.com/SintaraAMV/rango-b-hub" target="_blank" rel="noopener"><img src="assets/rango-b-v8/84c95e1c4474eb67.svg" alt="">GitHub ↗</a><a href="https://www.upwork.com/freelancers/omarm116" target="_blank" rel="noopener"><img src="assets/rango-b-v8/b956a663ec4d5cab.svg" alt="">Upwork ↗</a></div><small>© <span id="year">2026</span> Sintara Studios</small></div>
 </div>
 </footer><script>
 const pages=['diagnosis','bugfix','deploy','rescue','readiness'];
 const main=document.getElementById('main');
 function route() {
+document.querySelectorAll('dialog[open]').forEach(d=>d.close());
 const target=location.hash.slice(1);
-const selected=pages.includes(target)?target:'main';
+const current=target.replace(/-protection$/, '');
+const selected=pages.includes(current)?current:'main';
 for(const id of ['main',...pages]) document.getElementById(id).hidden=id!==selected;
-if (selected!=='main') {window.scrollTo(0,0);}
+if(selected!=='main' && target===selected+'-protection'){
+ const block=document.getElementById(target);
+ block.scrollIntoView({block:'start',behavior:'instant'});block.focus({preventScroll:true});
+}
+else if (selected!=='main') {window.scrollTo({top:0,behavior:'instant'});}
 else if(['services','scope','approval','results','evidence-title'].includes(target)) {
   const section=document.getElementById(target);
   const entry=section.classList.contains('trust-entry');
-  section.scrollIntoView({block:entry?'center':'start'});
+  section.scrollIntoView({behavior:'instant',block:entry?'center':'start'});
   if (target!=='services') section.focus({preventScroll:true});
 }
 else {window.scrollTo(0,0);}
@@ -1364,4 +2393,106 @@ new IntersectionObserver(([entry])=>{
 },{threshold:[0,.25]}).observe(reel);
 syncPhotos();
 })();
+</script><script>document.querySelectorAll('.s10-enlarge').forEach(btn=>btn.addEventListener('click',()=>{
+ const dialog=document.getElementById('zoom'),image=btn.querySelector('img').cloneNode(true);
+ dialog.querySelector('h3').textContent=btn.closest('main').querySelector('h1').textContent+' · '+image.alt;
+ const figure=document.createElement('figure');figure.append(image);
+ dialog.querySelector('div').replaceChildren(figure);
+ dialog.showModal();
+}));
+document.querySelectorAll('.s10-detail').forEach(page=>{
+ const lab=page.querySelector('.lab'),open=page.querySelector('.s10-try');
+ const output=lab.querySelector('.lab-output'),start=output.textContent;
+ const choice=lab.querySelector('select'),reopen=lab.querySelector('[data-action="reopen"]');
+ const leads=[...lab.querySelectorAll('#leads>div')];
+ function report(text,kind=''){output.textContent=text;output.dataset.state=kind}
+ function reset(){
+  if(choice){choice.selectedIndex=0;choice.disabled=false}
+  if(reopen)reopen.disabled=true;
+  leads.forEach(item=>item.hidden=false);
+  report(start);
+ }
+ open.addEventListener('click',()=>{reset();lab.showModal()});
+ if(choice)choice.addEventListener('change',()=>{
+  if(leads.length){
+   leads.forEach(row=>row.hidden=choice.value!=='All'&&row.querySelector('dd').textContent!==choice.value);
+   report('Showing '+leads.filter(row=>!row.hidden).length+' of 4 leads. Check the list to confirm the selected filter.');
+  }else{
+   if(reopen)reopen.disabled=true;
+   report(start);
+  }
+ });
+ lab.addEventListener('click',event=>{
+  const action=event.target.closest('[data-action]')?.dataset.action;
+  if(!action)return;
+  if(action==='reset'){reset();return}
+  if(action==='save'){
+   report('The list now shows “'+choice.value+'”. Reopen the task to read the stored note.');
+   reopen.disabled=false;
+  }
+  if(action==='reopen'){
+   report('Reopened note: “Draft ready”. The list had shown “'+choice.value+'”. The note changed in memory, but the database saved only the status.','warn');
+  }
+  if(action==='booking'){
+   report('Before the fix: Confirmed. The old tab overwrote the cancellation.\nAfter the fix: Cancelled. The booking kept its status and the note “'+choice.value+'” was saved.','ok');
+  }
+  if(action==='filter'){
+   const selected=choice.value,visible=leads.filter(l=>!l.hidden);
+   const passed=visible.length===2 && visible.every(l=>l.querySelector('dd').textContent==='Qualified');
+   if(selected!=='Qualified'){report('This check requires the Qualified filter. Select it and check the list again.','warn');return}
+   report(passed?'Passed. Only Riley and Jordan remain, both Qualified. This verifies the filter behavior in the example.':'Check failed. The result does not match the requested filter.',passed?'ok':'warn');
+  }
+  if(action==='order'){
+   const n=Number(choice.value);
+   if(n===1){report('Select two or more pens to change the original quantity.');return}
+   report('Old summary: 2 units · USD 10.\nRecalculated summary: '+(1+n)+' units · USD '+(8+n*2)+'.\nThe corrected flow updates the quantity and the total together.','ok');
+  }
+  if(action==='launch')report('One condition remains. The local checks cannot confirm the connection to the final provider. The report recommends waiting for that test.','warn');
+  if(action==='wait')report('That matches the conditional GO in the report. Verify the secure provider connection before approving a public release.','ok');
+ });
+});
+const releaseReview = document.querySelector('dialog[data-kind="readiness"]');
+const choices = releaseReview.querySelectorAll('.lab-pair button');
+function markDecision(selected) {
+ choices.forEach(b=>b.setAttribute('aria-pressed',String(b===selected)));
+}
+markDecision(null);
+releaseReview.addEventListener('click',e=>{
+ const clicked=e.target.closest('[data-action]');
+ if (clicked) markDecision(clicked);
+});
+releaseReview.addEventListener('close',()=>markDecision(null));
+document.querySelectorAll(".tv-report").forEach(report=>{
+ const sheet=report.querySelector('.tv-sheet'),trigger=report.querySelector('.tv-toggle'),notes=report.querySelector('.tv-notes');
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ trigger.addEventListener('click',()=>{
+   const opening=trigger.getAttribute('aria-expanded')!=='true';
+   trigger.setAttribute('aria-expanded',String(opening));
+   notes.toggleAttribute('inert',!opening);
+   notes.setAttribute('aria-hidden',String(!opening));
+ });
+ let frame=0,next=43;
+ function clearLight(){
+  cancelAnimationFrame(frame);frame=0;
+  sheet.style.removeProperty('--warm');
+ }
+ sheet.addEventListener('pointermove',e=>{
+   if(motion.matches||e.pointerType==='touch')return;
+   const r=sheet.getBoundingClientRect();
+   next=14+72*((e.clientX-r.left)/r.width);
+   if(!frame)frame=requestAnimationFrame(()=>{
+      frame=0;sheet.style.setProperty('--light',next.toFixed(2)+'%');
+      sheet.style.setProperty('--warm','.84');
+   });
+ });
+ sheet.addEventListener('pointerleave',clearLight);
+ sheet.addEventListener('pointercancel',clearLight);
+ if('IntersectionObserver' in window) {
+   const obs=new IntersectionObserver(([entry])=>{
+     report.classList.toggle('tv-visible',entry.isIntersecting);
+     if(!entry.isIntersecting)clearLight();
+   });
+   obs.observe(report);
+ } else report.classList.add('tv-visible');
+});
 </script></body></html>
