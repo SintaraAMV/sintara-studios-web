@@ -1,0 +1,39 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "width": 360,
+      "services": 5,
+      "gymScreens": 6,
+      "websiteScreens": 5,
+      "video": 42.5,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 390,
+      "services": 5,
+      "gymScreens": 6,
+      "websiteScreens": 5,
+      "video": 42.5,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 768,
+      "services": 5,
+      "gymScreens": 6,
+      "websiteScreens": 5,
+      "video": 42.5,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 1440,
+      "services": 5,
+      "gymScreens": 6,
+      "websiteScreens": 5,
+      "video": 42.5,
+      "horizontalOverflow": false
+    }
+  ],
+  "runtimeErrors": [],
+  "failedRequests": []
+}

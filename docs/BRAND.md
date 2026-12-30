@@ -14,7 +14,7 @@ Sintara has two visible worlds:
    - technical services
    - Rango B
    - Rango A
-   - future project work
+   - developed independent projects and their real evidence
 
 The two areas belong to one brand but should not be visually confused.
 

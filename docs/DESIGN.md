@@ -41,3 +41,9 @@ The visual system must be specific to Sintara, not a generic technology template
 - Maintain accessible semantic navigation and responsive layouts.
 - Rango B pages should prioritize service fit, scope, evidence, pricing and contact.
 - No false testimonials or claims of commercial validation.
+
+## Developed projects — December 2026
+
+- Projects preserves the original Black Hole hero and the commercial service catalog. Rango B is first, Rango A is marked in development with a tool icon, and developed projects follow both ranges.
+- Portfolio covers and galleries use actual app and website captures. Keep the restrained typography, material texture and useful evidence; no invented interfaces or decorative claims.
+- Case studies provide a read-only walkthrough and video, not a writable personal application.
