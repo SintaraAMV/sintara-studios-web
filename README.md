@@ -30,3 +30,7 @@ With Node.js, Playwright and Chromium installed, run `node tools/verify-portfoli
 ## Scope and data
 
 The portfolio shows independent work and real demonstrations, not client contracts or endorsements. Images and video are actual captures; the GYM Omar walkthrough is read-only and does not publish the original app, account data or training records. Keep API keys, passwords, CRM data, customer data and private contact lists out of this repository.
+
+### Cuaderno CMS portfolio
+
+The Projects page now includes [Cuaderno CMS](projects.html#cms-01), an independent local demonstration with five actual screenshots and an annotated screenshot walkthrough. See [portfolio scope and evidence](docs/PORTFOLIO.md). The five Rango B services remain unchanged.

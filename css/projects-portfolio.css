@@ -59,3 +59,8 @@
 .case-intro{gap:20px}.gallery-choice{font-size:13px;padding:10px 12px;min-height:44px}.gallery .capture-frame{min-height:0}.capture-frame img{max-height:530px}
 }
 @media(max-width:360px){.work-card-head{flex-wrap:wrap}.work-card-head a{margin:0}.gallery-choice{padding-inline:9px}}
+
+/* Cuaderno: read-only case with actual CMS evidence. */
+.work-visual.cms{background:linear-gradient(110deg,#19191be8,#332820cc),var(--portfolio-carbon) center/cover,#111a1e;padding:2.2% 5%}
+.work-visual.cms img{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain}
+@media(min-width:1100px){.work-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.work-card-head{flex-wrap:wrap;gap:7px 12px}.work-card h3{font-size:clamp(25px,2.2vw,39px)}}

@@ -26,6 +26,14 @@ The Projects section preserves the existing order: Rango B (five current service
 
 [Source and live case study](../projects.html#sintara-website).
 
+## Cuaderno — editorial CMS (CMS-01)
+
+Independent local demonstration using Node.js, SQLite, HTML, CSS and JavaScript. The original recovered source was executed in an isolated environment with synthetic content on December 31, 2026. Node reported 7/7 results (six subtests and their parent); Chromium reported 3/3 scenarios. The five screenshots are actual newly captured evidence, including desktop administration, public site and article, and mobile administration and public site (emulated 390 × 844 viewport).
+
+The case contains five lossless WebP conversions of actual PNG captures and a silent, 20-second English-annotated screenshot walkthrough. It is not a live recording or public CMS deployment. No client data, credentials, database, editable admin, test logs or source archive are included. No production security, third-party CMS or client experience claim is made.
+
+[Cuaderno project and evidence](../projects.html#cms-01).
+
 ## Scope
 
 No paid-client outcomes, testimonials, SEO ranking claims or traffic metrics are inferred from portfolio evidence.
